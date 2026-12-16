@@ -1,0 +1,10 @@
+{
+  "calibration_pairs": 30,
+  "exact_admissibility_agreement": 1.0,
+  "bruteforce_total_states": 2928,
+  "astar_total_states": 901,
+  "state_space_reduction_x": 3.25,
+  "total_gpml_mode_pairs": 120,
+  "ged1_contrast_pairs_synthesized": 120,
+  "nonempty_gplus_ged1_pairs": 98
+}

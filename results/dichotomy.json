@@ -1,0 +1,19 @@
+{
+  "verified_3sat_formulas": 20,
+  "sat_instances": 16,
+  "unsat_instances": 4,
+  "fixed_query_segments": 2,
+  "vertex_modes_np_verified": [
+    "ACYCLIC",
+    "SIMPLE"
+  ],
+  "edge_modes_np_verified": [
+    "TRAIL"
+  ],
+  "walk_ptime_semiring_verified": true,
+  "lemma1_exceeds_v_minus_1_witness": {
+    "num_nodes": 3,
+    "v_minus_1": 2,
+    "observed_shortest_walk_len": 6
+  }
+}
