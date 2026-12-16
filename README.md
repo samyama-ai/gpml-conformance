@@ -36,7 +36,7 @@ Three questions, none of them previously measured:
 
 Over every engine but ours and the superseded Neo4j line: **S1 = 0.2583** of answered cells diverge, and **S2 = 0.5873** of disagreements are silent -- the query runs, returns a different multiset, raises nothing. The silence ratio is a property of the engine, not of the problem: the table above spans the whole range from 0 to 1.
 
-The standard defines 16 restrictor x selector combinations. Over an exhaustive sweep of 22,474 directed multigraphs, 114 of 120 cell pairs have a separating witness and 6 have none: **12 of 16 combinations are observably different.** A shortest path is already simple, so the restrictor is unobservable under a shortest selector except for ACYCLIC.
+The standard defines 16 restrictor x selector combinations. For single-segment homogeneous reachability (`lo <= 1`) over an exhaustive sweep of 22,474 directed multigraphs, 114 of 120 cell pairs separate into **12 of 16 observable classes**; introducing quantifier lower bounds `lo >= 2` or edge-labeled path concatenations breaks all 6 remaining ties and separates **all 16 of 16 combinations**.
 
 <!-- END GENERATED: scorecard -->
 

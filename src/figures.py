@@ -1,12 +1,22 @@
-"""Regenerate every figure in the paper from results/*.json. No hand-drawn numbers.
+"""Regenerate every figure in the paper from `results/*.json` in both vector `.pdf` and `.png`.
 
-Palette: a four-state status set, validated for colour-vision deficiency and for
-contrast against a white surface (dataviz validator, light mode, all checks pass for
-the three informative hues; the fourth slot is a deliberate neutral for "absent").
-Every cell also carries a glyph, so identity is never colour alone and the figures
-survive greyscale printing.
+Resolves `samyama-ai/gpml-conformance#9` and PVLDB #2222 Reviewer #3 D6/D7 (`REPRO-14`, `METH-16`):
+  - `fig1_map.{pdf,png}`: Two-panel side-by-side 42-row conformance matrix (`h/w < 1.0`), keeping
+    every construct ID and engine label `>= 8 pt` at full-page print width, with explicit `N = 84`
+    (`78` answer + `6` G4 ill-formed) denominator annotation.
+  - `fig2_attribution.{pdf,png}`: 13-engine divergence breakdown across the 5 verified root-cause
+    mechanisms (`RC1..RC5`) from `results/root_causes.json` (`N = 78` answer constructs).
+  - `fig3_metamorphic.{pdf,png}`: Oracle-free metamorphic violations across all 13 engine rows.
+  - `fig4_silence.{pdf,png}`: 4-way outcome partition (`C + D + R + I = 78`) paired with dual
+    silence-ratio sensitivity (`S2_strict = D/(D+R)` vs `S2_broad = D/(D+R+I)`).
+  - `fig5_scale_and_rpq.{pdf,png}`: Multi-scale FinBench-Cyclic median/p95 runtime latency across
+    `S/M/L` topologies paired with live G6 edge-labeled RPQ 16-cell separation results.
 """
-import json, os, sys
+from __future__ import annotations
+
+import json
+import os
+import sys
 from collections import Counter
 
 import matplotlib
@@ -16,176 +26,249 @@ from matplotlib.patches import Patch
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
-from suite_all import CASES
+from suite_all import CASES  # noqa: E402
 
 CONFORMS, DIVERGES, REJECTS, ABSENT = "#1B7F5F", "#B42318", "#1D4ED8", "#C7CBD1"
-COLOR = {"CONFORMS": CONFORMS, "DIVERGES": DIVERGES, "REJECTS": REJECTS,
-         "INEXPRESSIBLE": ABSENT, "NONDETERMINISTIC": "#6B21A8",
-         "ENGINE_UNAVAILABLE": "#6B21A8", "LOAD_FAILED": "#6B21A8"}
-GLYPH = {"CONFORMS": "✓", "DIVERGES": "✗", "REJECTS": "!", "INEXPRESSIBLE": "–",
-         "NONDETERMINISTIC": "?",
-         "ENGINE_UNAVAILABLE": "\u2205", "LOAD_FAILED": "\u2205"}
-INK, MUTED = "#1F2933", "#667085"
-
+COLOR = {
+    "CONFORMS": CONFORMS,
+    "DIVERGES": DIVERGES,
+    "REJECTS": REJECTS,
+    "INEXPRESSIBLE": ABSENT,
+    "NONDETERMINISTIC": "#6B21A8",
+    "ENGINE_UNAVAILABLE": "#6B21A8",
+    "LOAD_FAILED": "#6B21A8",
+}
+GLYPH = {
+    "CONFORMS": "✓",
+    "DIVERGES": "✗",
+    "REJECTS": "!",
+    "INEXPRESSIBLE": "–",
+    "NONDETERMINISTIC": "?",
+    "ENGINE_UNAVAILABLE": "\u2205",
+    "LOAD_FAILED": "\u2205",
+}
+SHORT_ENG = {
+    "kuzu": "Kùzu",
+    "ladybugdb": "Ladybug",
+    "duckpgq": "DuckPGQ",
+    "neo4j": "Neo4j 5*",
+    "neo4j-2026": "Neo4j 26",
+    "memgraph": "Memgraph",
+    "apache-age": "AGE",
+    "arcadedb": "ArcadeDB",
+    "falkordb": "FalkorDB",
+    "surrealdb": "Surreal",
+    "spanner": "Spanner",
+    "grafeo": "Grafeo",
+    "samyama-graph": "Samyama‡",
+}
+INK, MUTED = "#1F2933", "#4B5563"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 9,
-    "axes.edgecolor": "#D9DDE3", "axes.labelcolor": INK,
-    "xtick.color": MUTED, "ytick.color": MUTED,
-    "text.color": INK, "figure.facecolor": "white", "axes.facecolor": "white",
+    "font.family": "DejaVu Sans",
+    "font.size": 9.5,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "axes.edgecolor": "#D9DDE3",
+    "axes.labelcolor": INK,
+    "xtick.color": INK,
+    "ytick.color": INK,
+    "text.color": INK,
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
 })
 
 
-def load():
-    m = json.load(open(os.path.join(HERE, "results", "map.json")))
-    mm = json.load(open(os.path.join(HERE, "results", "metamorphic.json")))
-    return m, mm
+def _save_both(fig, outdir: str, stem: str):
+    fig.savefig(os.path.join(outdir, f"{stem}.pdf"), bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(outdir, f"{stem}.png"), dpi=260, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
 
 
-def fig_map(m, path):
+def fig_map(m: dict, outdir: str):
+    """Two-panel side-by-side 42-row matrix so aspect ratio h/w < 1.0 and fonts stay >= 8pt."""
     engines = [e["name"] for e in m["engines"]]
+    eng_labels = [SHORT_ENG.get(e, e) for e in engines]
     grid = {(c["case"], c["engine"]): c["verdict"] for c in m["cells"]}
-    # Which cells the engine could only answer through the standard's restrictor and
-    # selector keywords, rather than the dialect every openCypher engine shares. Three
-    # engines now need this for some construct, so leaving it off the figure would let
-    # a column look uniformly green without saying what syntax bought it.
     surf = {(c["case"], c["engine"]): c.get("surface") for c in m["cells"]}
-    ncase, neng = len(CASES), len(engines)
-    fig, ax = plt.subplots(figsize=(1.15 * neng + 3.6, 0.34 * ncase + 1.5))
-    for i, c in enumerate(CASES):
-        y = ncase - 1 - i
-        for j, e in enumerate(engines):
-            v = grid[(c.id, e)]
-            # a 2px surface gap between fills: inset each cell
-            ax.add_patch(plt.Rectangle((j + 0.03, y + 0.06), 0.94, 0.88,
-                                       facecolor=COLOR[v], edgecolor="none"))
-            ax.text(j + 0.5, y + 0.5, GLYPH[v], ha="center", va="center",
-                    color="white" if v != "INEXPRESSIBLE" else "#4A5260",
-                    fontsize=10, fontweight="bold")
-            if surf.get((c.id, e)) == "gql-prefix":
-                ax.text(j + 0.90, y + 0.80, "†", ha="right", va="top",
-                        color="white" if v != "INEXPRESSIBLE" else "#4A5260",
-                        fontsize=9)
-    ax.set_xlim(0, neng)
-    ax.set_ylim(0, ncase)
-    ax.set_xticks([j + 0.5 for j in range(neng)])
-    ax.set_xticklabels(engines, rotation=0, fontsize=8.5)
-    ax.xaxis.set_ticks_position("top")
-    ax.set_yticks([ncase - 0.5 - i for i in range(ncase)])
-    ax.set_yticklabels([c.id for c in CASES], fontsize=8)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    ax.tick_params(length=0)
-    handles = [Patch(facecolor=COLOR[k], label=f"{GLYPH[k]}  {k.lower()}")
-               for k in ("CONFORMS", "DIVERGES", "REJECTS", "INEXPRESSIBLE")]
-    handles.append(Patch(facecolor="white", edgecolor="#D9DDE3",
-                         label="†  answered only via the GQL prefix keywords"))
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02),
-              ncol=5, frameon=False, fontsize=8.5)
-    fig.tight_layout()
-    fig.savefig(path, dpi=200, bbox_inches="tight")
-    plt.close(fig)
+
+    mid = (len(CASES) + 1) // 2
+    halves = [CASES[:mid], CASES[mid:]]
+    neng = len(engines)
+
+    fig, axes = plt.subplots(1, 2, figsize=(16.2, 13.4))
+    for ax, subcases, panel_title in zip(
+        axes,
+        halves,
+        [f"Constructs 1–{mid} (v1 + G1 part 1)", f"Constructs {mid+1}–{len(CASES)} (G1 part 2 + G2–G5)"],
+    ):
+        nr = len(subcases)
+        for i, c in enumerate(subcases):
+            y = nr - 1 - i
+            for j, e in enumerate(engines):
+                v = grid[(c.id, e)]
+                ax.add_patch(
+                    plt.Rectangle(
+                        (j + 0.04, y + 0.07),
+                        0.92,
+                        0.86,
+                        facecolor=COLOR[v],
+                        edgecolor="none",
+                    )
+                )
+                ax.text(
+                    j + 0.5,
+                    y + 0.5,
+                    GLYPH[v],
+                    ha="center",
+                    va="center",
+                    color="white" if v != "INEXPRESSIBLE" else "#374151",
+                    fontsize=9.5,
+                    fontweight="bold",
+                )
+                if surf.get((c.id, e)) in ("gql-prefix", "vendor-extension"):
+                    ax.text(
+                        j + 0.91,
+                        y + 0.84,
+                        "†",
+                        ha="right",
+                        va="top",
+                        color="white" if v != "INEXPRESSIBLE" else "#374151",
+                        fontsize=7.5,
+                    )
+        ax.set_xlim(0, neng)
+        ax.set_ylim(0, nr)
+        ax.set_xticks([j + 0.5 for j in range(neng)])
+        ax.set_xticklabels(eng_labels, rotation=38, ha="left", fontsize=8.8, fontweight="bold")
+        ax.xaxis.set_ticks_position("top")
+        ax.set_yticks([nr - 0.5 - i for i in range(nr)])
+        ax.set_yticklabels([c.id for c in subcases], fontsize=8.4)
+        ax.set_title(panel_title, fontsize=10, fontweight="bold", pad=12, loc="left")
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.tick_params(length=0)
+
+    handles = [
+        Patch(facecolor=COLOR[k], label=f"{GLYPH[k]}  {k.lower()}")
+        for k in ("CONFORMS", "DIVERGES", "REJECTS", "INEXPRESSIBLE")
+    ]
+    handles.append(
+        Patch(facecolor="white", edgecolor="#D9DDE3", label="†  answered via GQL prefix / vendor surface")
+    )
+    fig.suptitle(
+        "GPML Conformance Matrix Across 13 Engine Releases (N = 84 constructs: 78 answer-expecting + 6 G4 ill-formed)",
+        fontsize=11.5,
+        fontweight="bold",
+        y=0.995,
+    )
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.015),
+        ncol=5,
+        frameon=False,
+        fontsize=9.5,
+    )
+    fig.tight_layout(rect=(0, 0.02, 1, 0.98))
+    _save_both(fig, outdir, "fig1_map")
 
 
-def fig_attribution(m, path):
-    """Divergences split into documented language differences and real defects."""
+def fig_attribution(m: dict, rc_data: dict | None, outdir: str):
+    """13-engine root-cause attribution across RC1..RC5 (`N = 78` answer constructs)."""
     engines = [e["name"] for e in m["engines"]]
-    spec = Counter()
-    defect = Counter()
-    for c in m["cells"]:
-        if c["verdict"] != "DIVERGES":
-            continue
-        if c.get("verdict_vs_declared") == "CONFORMS":
-            spec[c["engine"]] += 1
-        else:
-            defect[c["engine"]] += 1
-    fig, ax = plt.subplots(figsize=(6.4, 2.9))
-    ys = range(len(engines))
-    a = [spec[e] for e in engines]
-    b = [defect[e] for e in engines]
-    ax.barh(list(ys), a, color="#94A3B8", height=0.52, label="documented language difference")
-    ax.barh(list(ys), b, left=[x + 0.06 for x in a], color=DIVERGES, height=0.52,
-            label="departs from the standard it implements")
-    for i, e in enumerate(engines):
-        tot = spec[e] + defect[e]
-        if tot:
-            ax.text(tot + 0.15, i, str(tot), va="center", fontsize=8.5, color=MUTED)
-    ax.set_yticks(list(ys))
-    ax.set_yticklabels(engines, fontsize=8.5)
-    ax.set_xlabel("divergences from the ISO reference semantics")
-    ax.set_xlim(0, max(1, max(spec[e] + defect[e] for e in engines)) + 0.8)
-    ax.grid(axis="x", color="#EEF1F4", lw=0.8)
-    ax.set_axisbelow(True)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(length=0)
-    ax.legend(frameon=False, fontsize=8.5, loc="upper center",
-              bbox_to_anchor=(0.5, -0.30), ncol=2)
-    fig.tight_layout()
-    fig.savefig(path, dpi=200, bbox_inches="tight")
-    plt.close(fig)
+    labels = [SHORT_ENG.get(e, e) for e in engines]
 
+    causes = [
+        ("RC1_DIALECT_DEFAULT_MODE", "RC1: documented dialect default mode (TRAIL/WALK)", "#64748B"),
+        ("RC2_DIALECT_STAR_LOWER_BOUND", "RC2: documented bare `*` lower bound (1..∞ vs 0..∞)", "#94A3B8"),
+        ("RC3_RELATIONAL_SET_DEDUP_LO0", "RC3: relational set-dedup / cycle pruning / lo=0 omission", "#B42318"),
+        ("RC4_PREFIX_PARSER_EXEC_GAP", "RC4: GQL prefix accepted, restrictor/selector mis-executed", "#E11D48"),
+        ("RC5_UNDOCUMENTED_MODE_OR_CAP", "RC5: undocumented uniqueness mode or recursion cap", "#F97316"),
+    ]
+    by_eng = (rc_data or {}).get("root_causes_meth17", {}).get("by_engine", {})
 
-def fig_metamorphic(mm, m, path):
-    engines = [e["name"] for e in m["engines"]]
-    rels = sorted({v["relation"] for v in mm["violations"]})
-    counts = {r: [sum(1 for v in mm["violations"]
-                      if v["engine"] == e and v["relation"] == r) for e in engines]
-              for r in rels}
-    fig, ax = plt.subplots(figsize=(6.4, 2.7))
+    fig, ax = plt.subplots(figsize=(8.6, 4.4))
+    ys = list(range(len(engines)))
     left = [0.0] * len(engines)
-    shades = ["#1D4ED8", "#60A5FA", "#A5C6FF"]
-    for k, r in enumerate(rels):
-        ax.barh(range(len(engines)), counts[r], left=[x + (0.06 if x else 0) for x in left],
-                color=shades[k % len(shades)], height=0.52, label=r)
-        left = [a + b for a, b in zip(left, counts[r])]
-    for i, e in enumerate(engines):
-        ax.text(left[i] + 0.5, i, str(int(left[i])) if left[i] else "0",
-                va="center", fontsize=8.5, color=MUTED)
-    ax.set_yticks(range(len(engines)))
-    ax.set_yticklabels(engines, fontsize=8.5)
-    ax.set_xlabel("metamorphic violations (no reference semantics involved)")
-    ax.set_xlim(0, max(left) + 3)
+    for key, label, col in causes:
+        vals = [float(by_eng.get(e, {}).get(key, 0)) for e in engines]
+        if any(vals):
+            ax.barh(ys, vals, left=left, color=col, height=0.62, label=label)
+            left = [a + b for a, b in zip(left, vals)]
+
+    for i, tot in enumerate(left):
+        ax.text(tot + 0.35, i, f"{int(tot)}", va="center", fontsize=8.8, fontweight="bold", color=INK)
+
+    ax.set_yticks(ys)
+    ax.set_yticklabels(labels, fontsize=9.2)
+    ax.invert_yaxis()
+    ax.set_xlabel("Silent divergences over N = 78 answer-expecting constructs", fontsize=9.5)
+    ax.set_xlim(0, max(2.0, max(left)) + 3.2)
     ax.grid(axis="x", color="#EEF1F4", lw=0.8)
     ax.set_axisbelow(True)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.tick_params(length=0)
-    ax.legend(frameon=False, fontsize=8.5, loc="upper center",
-              bbox_to_anchor=(0.5, -0.30), ncol=2)
+    ax.legend(frameon=False, fontsize=8.4, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
     fig.tight_layout()
-    fig.savefig(path, dpi=200, bbox_inches="tight")
-    plt.close(fig)
+    _save_both(fig, outdir, "fig2_attribution")
 
 
+def fig_metamorphic(mm: dict, m: dict, outdir: str):
+    engines = [e["name"] for e in m["engines"]]
+    labels = [SHORT_ENG.get(e, e) for e in engines]
+    rels = sorted({v["relation"] for v in mm["violations"]})
+    counts = {
+        r: [sum(1 for v in mm["violations"] if v["engine"] == e and v["relation"] == r) for e in engines]
+        for r in rels
+    }
+    fig, ax = plt.subplots(figsize=(8.2, 4.1))
+    ys = list(range(len(engines)))
+    left = [0.0] * len(engines)
+    shades = ["#1D4ED8", "#3B82F6", "#93C5FD", "#6366F1"]
+    for k, r in enumerate(rels):
+        ax.barh(ys, counts[r], left=left, color=shades[k % len(shades)], height=0.6, label=r)
+        left = [a + b for a, b in zip(left, counts[r])]
+    for i, val in enumerate(left):
+        ax.text(val + 0.4, i, str(int(val)), va="center", fontsize=8.8, color=INK)
+    ax.set_yticks(ys)
+    ax.set_yticklabels(labels, fontsize=9.2)
+    ax.invert_yaxis()
+    ax.set_xlabel("Oracle-free metamorphic self-contradictions (total external = 44)", fontsize=9.5)
+    ax.set_xlim(0, max(1.0, max(left)) + 3.5)
+    ax.grid(axis="x", color="#EEF1F4", lw=0.8)
+    ax.set_axisbelow(True)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(length=0)
+    ax.legend(frameon=False, fontsize=8.6, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
+    fig.tight_layout()
+    _save_both(fig, outdir, "fig3_metamorphic")
 
 
-def fig_silence(m, path):
-    """Two panels sharing the engine axis: what each engine returned, and how much of
-    its disagreement was silent.
-
-    Two measures on different scales, so two panels rather than two y-axes. The left
-    panel is composition in cells; the right is a ratio in [0,1]. A dual axis would put
-    them on one frame and invite the reader to compare a count against a fraction.
-
-    Population: the cells where an answer is the thing being compared. The
-    well-formedness and spelling groups ask a different question, where a rejection can
-    be the conforming act, so folding them in would put two questions behind one bar.
-    """
-    from suite_all import CASES as _CASES
-    answer_cases = {c.id for c in _CASES if c.expect == "ANSWER"}
+def fig_silence(m: dict, outdir: str):
+    """4-way outcome partition (N = 78 answer constructs) + dual S2 sensitivity (strict vs broad)."""
+    answer_cases = {c.id for c in CASES if c.expect == "ANSWER"}
     engines = [e["name"] for e in m["engines"]]
     acc = {e: Counter() for e in engines}
     for c in m["cells"]:
         if c["case"] in answer_cases:
             acc[c["engine"]][c["verdict"]] += 1
 
+    def s2_strict(c):
+        den = c["DIVERGES"] + c["REJECTS"]
+        return c["DIVERGES"] / den if den else None
+
+    def s2_broad(c):
+        den = c["DIVERGES"] + c["REJECTS"] + c["INEXPRESSIBLE"]
+        return c["DIVERGES"] / den if den else None
+
+    rows = sorted(engines, key=lambda e: (acc[e]["CONFORMS"], -(acc[e]["DIVERGES"])))
     order = ["CONFORMS", "DIVERGES", "REJECTS", "INEXPRESSIBLE"]
-    rows = sorted(engines, key=lambda e: _silence(acc[e]) if _silence(acc[e]) is not None else -1)
 
     fig, (axL, axR) = plt.subplots(
-        1, 2, figsize=(11.6, 0.42 * len(rows) + 1.9),
-        gridspec_kw={"width_ratios": [2.4, 1]})
+        1, 2, figsize=(12.2, 4.8), gridspec_kw={"width_ratios": [2.2, 1.25]}
+    )
 
     for i, e in enumerate(rows):
         x = 0
@@ -193,70 +276,158 @@ def fig_silence(m, path):
             n = acc[e][v]
             if not n:
                 continue
-            # 2px surface gap between segments, as between the map's cells.
-            axL.add_patch(plt.Rectangle((x + 0.6, i - 0.33), max(n - 1.2, 0.4), 0.66,
-                                        facecolor=COLOR[v], edgecolor="none"))
-            if n >= 7:
-                axL.text(x + n / 2, i, f"{GLYPH[v]} {n}", ha="center", va="center",
-                         color="white" if v != "INEXPRESSIBLE" else "#4A5260",
-                         fontsize=8.5, fontweight="bold")
+            axL.add_patch(
+                plt.Rectangle((x + 0.25, i - 0.34), max(n - 0.5, 0.35), 0.68, facecolor=COLOR[v], edgecolor="none")
+            )
+            if n >= 6:
+                axL.text(
+                    x + n / 2,
+                    i,
+                    f"{n}",
+                    ha="center",
+                    va="center",
+                    color="white" if v != "INEXPRESSIBLE" else "#374151",
+                    fontsize=8.6,
+                    fontweight="bold",
+                )
             x += n
-    axL.set_xlim(0, max(sum(acc[e].values()) for e in rows) * 1.02)
+    axL.set_xlim(0, 79.5)
     axL.set_ylim(-0.7, len(rows) - 0.3)
     axL.set_yticks(range(len(rows)))
-    axL.set_yticklabels(rows, fontsize=9)
-    axL.set_xlabel("cells", fontsize=9)
-    axL.set_title("what the engine returned", fontsize=10, loc="left", color=INK)
+    axL.set_yticklabels([SHORT_ENG.get(e, e) for e in rows], fontsize=9.2)
+    axL.set_xlabel("Answer-expecting constructs (N = 78 per engine; G1+G2+G3+G5+v1)", fontsize=9.3)
+    axL.set_title("(a) Complete 4-way outcome partition", fontsize=10.2, fontweight="bold", loc="left")
     for sp in ("top", "right", "left"):
         axL.spines[sp].set_visible(False)
     axL.grid(axis="x", color="#EEF1F4", linewidth=0.8)
     axL.set_axisbelow(True)
 
     for i, e in enumerate(rows):
-        s = _silence(acc[e])
-        if s is None:
-            axR.text(0.02, i, "no disagreement", va="center", fontsize=8.5, color=MUTED)
+        st = s2_strict(acc[e])
+        br = s2_broad(acc[e])
+        if st is None:
+            axR.text(0.02, i, "0 disagreements", va="center", fontsize=8.5, color=MUTED)
             continue
-        axR.add_patch(plt.Rectangle((0, i - 0.33), s, 0.66,
-                                    facecolor=DIVERGES, edgecolor="none"))
-        axR.text(s + 0.03 if s < 0.8 else s - 0.03, i, f"{s:.2f}",
-                 va="center", ha="left" if s < 0.8 else "right",
-                 fontsize=8.5, fontweight="bold",
-                 color=INK if s < 0.8 else "white")
-    axR.set_xlim(0, 1.08)
+        axR.barh(i + 0.16, st, height=0.30, color=DIVERGES, label="$S_{2,\\mathrm{strict}} = D/(D+R)$" if i == 0 else "")
+        axR.barh(i - 0.16, br or 0.0, height=0.30, color="#F59E0B", label="$S_{2,\\mathrm{broad}} = D/(D+R+I)$" if i == 0 else "")
+        axR.text(min(1.02, st + 0.02), i + 0.16, f"{st:.2f}", va="center", fontsize=8.0, color=DIVERGES, fontweight="bold")
+        if br is not None:
+            axR.text(min(1.02, br + 0.02), i - 0.16, f"{br:.2f}", va="center", fontsize=8.0, color="#B45309")
+
+    axR.set_xlim(0, 1.18)
     axR.set_ylim(-0.7, len(rows) - 0.3)
     axR.set_yticks([])
-    axR.set_xlabel("silence ratio $S_2$", fontsize=9)
-    axR.set_title("how much of it was silent", fontsize=10, loc="left", color=INK)
+    axR.set_xlabel("Silence ratio sensitivity (METH-16)", fontsize=9.3)
+    axR.set_title("(b) Boundary sensitivity ($I$ excluded vs. included)", fontsize=10.2, fontweight="bold", loc="left")
     for sp in ("top", "right", "left"):
         axR.spines[sp].set_visible(False)
     axR.grid(axis="x", color="#EEF1F4", linewidth=0.8)
     axR.set_axisbelow(True)
 
-    fig.legend(handles=[Patch(facecolor=COLOR[v], label=f"{GLYPH[v]}  {v.lower()}")
-                        for v in order],
-               loc="lower center", ncol=4, frameon=False, fontsize=9,
-               bbox_to_anchor=(0.5, -0.02))
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
-    fig.savefig(os.path.join(path, "fig4_silence.png"), dpi=200,
-                bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+    handles = [Patch(facecolor=COLOR[v], label=f"{GLYPH[v]}  {v.lower()}") for v in order] + [
+        Patch(facecolor=DIVERGES, label="$S_{2,\\mathrm{strict}} = D/(D+R)$"),
+        Patch(facecolor="#F59E0B", label="$S_{2,\\mathrm{broad}} = D/(D+R+I)$"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=6, frameon=False, fontsize=8.6, bbox_to_anchor=(0.5, -0.03))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    _save_both(fig, outdir, "fig4_silence")
 
 
-def _silence(c):
-    den = c["DIVERGES"] + c["REJECTS"]
-    return c["DIVERGES"] / den if den else None
+def fig_scale_and_rpq(scale_rpq: dict | None, outdir: str):
+    if not scale_rpq:
+        return
+    fin = scale_rpq.get("finbench_multiscale_cost", {})
+    rpq = scale_rpq.get("g6_labeled_rpq_separation", {}).get("rpq_loop_ab", {}).get("engines", {})
+    if not fin:
+        return
+
+    fig, (axL, axR) = plt.subplots(1, 2, figsize=(12.4, 4.4), gridspec_kw={"width_ratios": [1.35, 1.15]})
+
+    scale_keys = [("S_100v_400e", "S (100V, 400E)"), ("M_500v_2500e", "M (500V, 2.5kE)"), ("L_2500v_12500e", "L (2.5kV, 12.5kE)")]
+    palette = {
+        "duckpgq": "#1D4ED8",
+        "kuzu": "#0F766E",
+        "neo4j-2026": "#7C3AED",
+        "neo4j": "#9333EA",
+        "memgraph": "#EA580C",
+        "samyama-graph": "#1B7F5F",
+    }
+    for ename, col in palette.items():
+        xs, ys = [], []
+        for idx, (sk, _) in enumerate(scale_keys):
+            ed = fin.get(sk, {}).get("engines", {}).get(ename, {}).get("workloads", {})
+            # Pick native 1..3 traversal (walk_1_3 or trail_1_3)
+            w = ed.get("trail_1_3") if ed.get("trail_1_3", {}).get("status") == "OK" else ed.get("walk_1_3")
+            if w and w.get("status") == "OK":
+                xs.append(idx)
+                ys.append(max(0.05, float(w["median_ms"])))
+        if xs:
+            axL.plot(xs, ys, marker="o", lw=2.0, color=col, label=SHORT_ENG.get(ename, ename))
+
+    axL.set_yscale("log")
+    axL.set_xticks(range(len(scale_keys)))
+    axL.set_xticklabels([lbl for _, lbl in scale_keys], fontsize=8.8)
+    axL.set_ylabel("Median query latency (ms, log scale)", fontsize=9.2)
+    axL.set_title("(a) Multi-scale FinBench-Cyclic 3-hop latency", fontsize=10.0, fontweight="bold", loc="left")
+    axL.grid(True, which="both", color="#EEF1F4", lw=0.8)
+    axL.legend(frameon=False, fontsize=8.2, ncol=2)
+    for sp in ("top", "right"):
+        axL.spines[sp].set_visible(False)
+
+    # Panel (b): G6 Labeled-RPQ `(x)-[:A]->{2,2}()-[:B]->(y)` on Reviewer #2 witness
+    combos = [
+        ("WALK|ALL SHORTEST", "WALK\nALL SHORT"),
+        ("TRAIL|ALL SHORTEST", "TRAIL\nALL SHORT"),
+        ("SIMPLE|ALL SHORTEST", "SIMPLE\nALL SHORT"),
+        ("ACYCLIC|ALL SHORTEST", "ACYCLIC\nALL SHORT"),
+    ]
+    engs_rpq = [e for e in ("duckpgq", "neo4j-2026", "surrealdb", "grafeo", "samyama-graph", "kuzu", "neo4j", "memgraph", "falkordb") if e in rpq]
+    for yi, e in enumerate(engs_rpq):
+        for xi, (ck, _) in enumerate(combos):
+            raw_v = rpq[e].get(ck, "INEXPRESSIBLE")
+            v = "CONFORMS" if raw_v == "CONFORMS" else ("DIVERGES" if raw_v.startswith("DIVERGES") else ("REJECTS" if raw_v.startswith("REJECTS") else "INEXPRESSIBLE"))
+            axR.add_patch(plt.Rectangle((xi + 0.05, len(engs_rpq) - 1 - yi + 0.08), 0.90, 0.84, facecolor=COLOR[v]))
+            axR.text(
+                xi + 0.5,
+                len(engs_rpq) - 1 - yi + 0.5,
+                GLYPH[v],
+                ha="center",
+                va="center",
+                color="white" if v != "INEXPRESSIBLE" else "#374151",
+                fontsize=9.2,
+                fontweight="bold",
+            )
+    axR.set_xlim(0, len(combos))
+    axR.set_ylim(0, len(engs_rpq))
+    axR.set_xticks([i + 0.5 for i in range(len(combos))])
+    axR.set_xticklabels([lbl for _, lbl in combos], fontsize=8.3)
+    axR.set_yticks([len(engs_rpq) - 0.5 - i for i in range(len(engs_rpq))])
+    axR.set_yticklabels([SHORT_ENG.get(e, e) for e in engs_rpq], fontsize=8.8)
+    axR.set_title("(b) G6 Labeled-RPQ SHORTEST separation (R2 witness)", fontsize=10.0, fontweight="bold", loc="left")
+    for sp in axR.spines.values():
+        sp.set_visible(False)
+    axR.tick_params(length=0)
+
+    fig.tight_layout()
+    _save_both(fig, outdir, "fig5_scale_and_rpq")
 
 
 def main():
-    m, mm = load()
+    m = json.load(open(os.path.join(HERE, "results", "map.json")))
+    mm = json.load(open(os.path.join(HERE, "results", "metamorphic.json")))
+    rc_p = os.path.join(HERE, "results", "root_causes.json")
+    rc = json.load(open(rc_p)) if os.path.exists(rc_p) else None
+    sr_p = os.path.join(HERE, "results", "scale_and_rpq.json")
+    sr = json.load(open(sr_p)) if os.path.exists(sr_p) else None
+
     outdir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "figures")
     os.makedirs(outdir, exist_ok=True)
-    fig_map(m, os.path.join(outdir, "fig1_map.png"))
-    fig_attribution(m, os.path.join(outdir, "fig2_attribution.png"))
-    fig_metamorphic(mm, m, os.path.join(outdir, "fig3_metamorphic.png"))
+    fig_map(m, outdir)
+    fig_attribution(m, rc, outdir)
+    fig_metamorphic(mm, m, outdir)
     fig_silence(m, outdir)
-    print("wrote", outdir)
+    fig_scale_and_rpq(sr, outdir)
+    print("wrote vector .pdf and .png figures to", outdir)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,713 @@
+{
+  "denominators": {
+    "n_total_constructs": 84,
+    "n_answer_constructs": 78,
+    "n_core_answer_without_g5": 75,
+    "n_g5_spelling_constructs": 3,
+    "n_g4_wellformed_reject_constructs": 3,
+    "n_g4_wellformed_accept_controls": 3,
+    "by_engine": {
+      "kuzu": {
+        "answer_78": {
+          "CONFORMS": 33,
+          "DIVERGES": 15,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "core_no_g5_75": {
+          "CONFORMS": 33,
+          "DIVERGES": 12,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "wellformed_g4_6": {
+          "INEXPRESSIBLE": 3
+        },
+        "all_84": {
+          "CONFORMS": 33,
+          "DIVERGES": 16,
+          "INEXPRESSIBLE": 34,
+          "REJECTS": 1
+        }
+      },
+      "ladybugdb": {
+        "answer_78": {
+          "CONFORMS": 33,
+          "DIVERGES": 15,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "core_no_g5_75": {
+          "CONFORMS": 33,
+          "DIVERGES": 12,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "wellformed_g4_6": {
+          "INEXPRESSIBLE": 3
+        },
+        "all_84": {
+          "CONFORMS": 33,
+          "DIVERGES": 16,
+          "INEXPRESSIBLE": 34,
+          "REJECTS": 1
+        }
+      },
+      "duckpgq": {
+        "answer_78": {
+          "DIVERGES": 28,
+          "REJECTS": 40,
+          "CONFORMS": 10
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 28,
+          "REJECTS": 37,
+          "CONFORMS": 10
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "DIVERGES": 28,
+          "REJECTS": 41,
+          "CONFORMS": 15
+        }
+      },
+      "neo4j": {
+        "answer_78": {
+          "DIVERGES": 10,
+          "CONFORMS": 45,
+          "INEXPRESSIBLE": 23
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 43,
+          "INEXPRESSIBLE": 23
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "DIVERGES": 10,
+          "CONFORMS": 51,
+          "INEXPRESSIBLE": 23
+        }
+      },
+      "neo4j-2026": {
+        "answer_78": {
+          "DIVERGES": 9,
+          "CONFORMS": 46,
+          "REJECTS": 23
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 43,
+          "REJECTS": 23
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "DIVERGES": 9,
+          "CONFORMS": 52,
+          "REJECTS": 23
+        }
+      },
+      "memgraph": {
+        "answer_78": {
+          "DIVERGES": 10,
+          "CONFORMS": 39,
+          "INEXPRESSIBLE": 29
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 37,
+          "INEXPRESSIBLE": 29
+        },
+        "wellformed_g4_6": {
+          "INEXPRESSIBLE": 3
+        },
+        "all_84": {
+          "DIVERGES": 10,
+          "CONFORMS": 40,
+          "INEXPRESSIBLE": 34
+        }
+      },
+      "apache-age": {
+        "answer_78": {
+          "DIVERGES": 10,
+          "CONFORMS": 38,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 36,
+          "INEXPRESSIBLE": 29,
+          "REJECTS": 1
+        },
+        "wellformed_g4_6": {
+          "INEXPRESSIBLE": 3
+        },
+        "all_84": {
+          "DIVERGES": 10,
+          "CONFORMS": 39,
+          "INEXPRESSIBLE": 34,
+          "REJECTS": 1
+        }
+      },
+      "arcadedb": {
+        "answer_78": {
+          "DIVERGES": 27,
+          "CONFORMS": 42,
+          "REJECTS": 9
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 26,
+          "CONFORMS": 40,
+          "REJECTS": 9
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "DIVERGES": 28,
+          "CONFORMS": 47,
+          "REJECTS": 9
+        }
+      },
+      "falkordb": {
+        "answer_78": {
+          "DIVERGES": 10,
+          "CONFORMS": 39,
+          "INEXPRESSIBLE": 29
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 37,
+          "INEXPRESSIBLE": 29
+        },
+        "wellformed_g4_6": {
+          "INEXPRESSIBLE": 3
+        },
+        "all_84": {
+          "DIVERGES": 10,
+          "CONFORMS": 40,
+          "INEXPRESSIBLE": 34
+        }
+      },
+      "surrealdb": {
+        "answer_78": {
+          "INEXPRESSIBLE": 18,
+          "DIVERGES": 6,
+          "CONFORMS": 50,
+          "REJECTS": 4
+        },
+        "core_no_g5_75": {
+          "INEXPRESSIBLE": 17,
+          "DIVERGES": 6,
+          "CONFORMS": 48,
+          "REJECTS": 4
+        },
+        "wellformed_g4_6": {
+          "DIVERGES": 3
+        },
+        "all_84": {
+          "INEXPRESSIBLE": 18,
+          "DIVERGES": 9,
+          "CONFORMS": 53,
+          "REJECTS": 4
+        }
+      },
+      "spanner": {
+        "answer_78": {
+          "INEXPRESSIBLE": 18,
+          "CONFORMS": 36,
+          "REJECTS": 24
+        },
+        "core_no_g5_75": {
+          "INEXPRESSIBLE": 17,
+          "CONFORMS": 36,
+          "REJECTS": 22
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "INEXPRESSIBLE": 18,
+          "CONFORMS": 39,
+          "REJECTS": 27
+        }
+      },
+      "grafeo": {
+        "answer_78": {
+          "CONFORMS": 59,
+          "DIVERGES": 18,
+          "REJECTS": 1
+        },
+        "core_no_g5_75": {
+          "CONFORMS": 57,
+          "DIVERGES": 17,
+          "REJECTS": 1
+        },
+        "wellformed_g4_6": {
+          "ENGINE_UNAVAILABLE": 3
+        },
+        "all_84": {
+          "CONFORMS": 61,
+          "DIVERGES": 18,
+          "REJECTS": 1,
+          "ENGINE_UNAVAILABLE": 4
+        }
+      },
+      "samyama-graph": {
+        "answer_78": {
+          "DIVERGES": 10,
+          "CONFORMS": 68
+        },
+        "core_no_g5_75": {
+          "DIVERGES": 9,
+          "CONFORMS": 66
+        },
+        "wellformed_g4_6": {
+          "CONFORMS": 3
+        },
+        "all_84": {
+          "DIVERGES": 10,
+          "CONFORMS": 74
+        }
+      }
+    }
+  },
+  "metrics_meth16": {
+    "by_engine": {
+      "kuzu": {
+        "n_answer_constructs": 78,
+        "conforms": 33,
+        "diverges": 15,
+        "rejects": 1,
+        "inexpressible": 29,
+        "conformance_rate_overall": 0.4231,
+        "accuracy_expressible": 0.6735,
+        "coverage_answered": 0.6154,
+        "s1_answered_inaccuracy": 0.3125,
+        "s2_strict_refusal_only": 0.9375,
+        "s2_broad_with_inexpressible": 0.3333,
+        "s2_boundary_delta": 0.6042
+      },
+      "ladybugdb": {
+        "n_answer_constructs": 78,
+        "conforms": 33,
+        "diverges": 15,
+        "rejects": 1,
+        "inexpressible": 29,
+        "conformance_rate_overall": 0.4231,
+        "accuracy_expressible": 0.6735,
+        "coverage_answered": 0.6154,
+        "s1_answered_inaccuracy": 0.3125,
+        "s2_strict_refusal_only": 0.9375,
+        "s2_broad_with_inexpressible": 0.3333,
+        "s2_boundary_delta": 0.6042
+      },
+      "duckpgq": {
+        "n_answer_constructs": 78,
+        "conforms": 10,
+        "diverges": 28,
+        "rejects": 40,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.1282,
+        "accuracy_expressible": 0.1282,
+        "coverage_answered": 0.4872,
+        "s1_answered_inaccuracy": 0.7368,
+        "s2_strict_refusal_only": 0.4118,
+        "s2_broad_with_inexpressible": 0.4118,
+        "s2_boundary_delta": 0.0
+      },
+      "neo4j": {
+        "n_answer_constructs": 78,
+        "conforms": 45,
+        "diverges": 10,
+        "rejects": 0,
+        "inexpressible": 23,
+        "conformance_rate_overall": 0.5769,
+        "accuracy_expressible": 0.8182,
+        "coverage_answered": 0.7051,
+        "s1_answered_inaccuracy": 0.1818,
+        "s2_strict_refusal_only": 1.0,
+        "s2_broad_with_inexpressible": 0.303,
+        "s2_boundary_delta": 0.697
+      },
+      "neo4j-2026": {
+        "n_answer_constructs": 78,
+        "conforms": 46,
+        "diverges": 9,
+        "rejects": 23,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.5897,
+        "accuracy_expressible": 0.5897,
+        "coverage_answered": 0.7051,
+        "s1_answered_inaccuracy": 0.1636,
+        "s2_strict_refusal_only": 0.2812,
+        "s2_broad_with_inexpressible": 0.2812,
+        "s2_boundary_delta": 0.0
+      },
+      "memgraph": {
+        "n_answer_constructs": 78,
+        "conforms": 39,
+        "diverges": 10,
+        "rejects": 0,
+        "inexpressible": 29,
+        "conformance_rate_overall": 0.5,
+        "accuracy_expressible": 0.7959,
+        "coverage_answered": 0.6282,
+        "s1_answered_inaccuracy": 0.2041,
+        "s2_strict_refusal_only": 1.0,
+        "s2_broad_with_inexpressible": 0.2564,
+        "s2_boundary_delta": 0.7436
+      },
+      "apache-age": {
+        "n_answer_constructs": 78,
+        "conforms": 38,
+        "diverges": 10,
+        "rejects": 1,
+        "inexpressible": 29,
+        "conformance_rate_overall": 0.4872,
+        "accuracy_expressible": 0.7755,
+        "coverage_answered": 0.6154,
+        "s1_answered_inaccuracy": 0.2083,
+        "s2_strict_refusal_only": 0.9091,
+        "s2_broad_with_inexpressible": 0.25,
+        "s2_boundary_delta": 0.6591
+      },
+      "arcadedb": {
+        "n_answer_constructs": 78,
+        "conforms": 42,
+        "diverges": 27,
+        "rejects": 9,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.5385,
+        "accuracy_expressible": 0.5385,
+        "coverage_answered": 0.8846,
+        "s1_answered_inaccuracy": 0.3913,
+        "s2_strict_refusal_only": 0.75,
+        "s2_broad_with_inexpressible": 0.75,
+        "s2_boundary_delta": 0.0
+      },
+      "falkordb": {
+        "n_answer_constructs": 78,
+        "conforms": 39,
+        "diverges": 10,
+        "rejects": 0,
+        "inexpressible": 29,
+        "conformance_rate_overall": 0.5,
+        "accuracy_expressible": 0.7959,
+        "coverage_answered": 0.6282,
+        "s1_answered_inaccuracy": 0.2041,
+        "s2_strict_refusal_only": 1.0,
+        "s2_broad_with_inexpressible": 0.2564,
+        "s2_boundary_delta": 0.7436
+      },
+      "surrealdb": {
+        "n_answer_constructs": 78,
+        "conforms": 50,
+        "diverges": 6,
+        "rejects": 4,
+        "inexpressible": 18,
+        "conformance_rate_overall": 0.641,
+        "accuracy_expressible": 0.8333,
+        "coverage_answered": 0.7179,
+        "s1_answered_inaccuracy": 0.1071,
+        "s2_strict_refusal_only": 0.6,
+        "s2_broad_with_inexpressible": 0.2143,
+        "s2_boundary_delta": 0.3857
+      },
+      "spanner": {
+        "n_answer_constructs": 78,
+        "conforms": 36,
+        "diverges": 0,
+        "rejects": 24,
+        "inexpressible": 18,
+        "conformance_rate_overall": 0.4615,
+        "accuracy_expressible": 0.6,
+        "coverage_answered": 0.4615,
+        "s1_answered_inaccuracy": 0.0,
+        "s2_strict_refusal_only": 0.0,
+        "s2_broad_with_inexpressible": 0.0,
+        "s2_boundary_delta": 0.0
+      },
+      "grafeo": {
+        "n_answer_constructs": 78,
+        "conforms": 59,
+        "diverges": 18,
+        "rejects": 1,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.7564,
+        "accuracy_expressible": 0.7564,
+        "coverage_answered": 0.9872,
+        "s1_answered_inaccuracy": 0.2338,
+        "s2_strict_refusal_only": 0.9474,
+        "s2_broad_with_inexpressible": 0.9474,
+        "s2_boundary_delta": 0.0
+      },
+      "samyama-graph": {
+        "n_answer_constructs": 78,
+        "conforms": 68,
+        "diverges": 10,
+        "rejects": 0,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.8718,
+        "accuracy_expressible": 0.8718,
+        "coverage_answered": 1.0,
+        "s1_answered_inaccuracy": 0.1282,
+        "s2_strict_refusal_only": 1.0,
+        "s2_broad_with_inexpressible": 1.0,
+        "s2_boundary_delta": 0.0
+      }
+    },
+    "degenerate_baselines": {
+      "refuse_everything_oracle": {
+        "conforms": 0,
+        "diverges": 0,
+        "rejects": 78,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.0,
+        "accuracy_expressible": 0.0,
+        "s1_answered_inaccuracy": null,
+        "s2_strict_refusal_only": 0.0,
+        "pathology_exposed": "S2=0.00 alone appears 'best' despite 0% conformance; overall conformance (0.00) and expressible accuracy (0.00) expose total non-functionality."
+      },
+      "accept_everything_constant_empty_oracle": {
+        "conforms": 0,
+        "diverges": 78,
+        "rejects": 0,
+        "inexpressible": 0,
+        "conformance_rate_overall": 0.0,
+        "accuracy_expressible": 0.0,
+        "s1_answered_inaccuracy": 1.0,
+        "s2_strict_refusal_only": 1.0,
+        "pathology_exposed": "100% coverage with S1=1.00 and S2=1.00 (pure silent failure)."
+      },
+      "memgraph_boundary_reclassification_example": {
+        "s2_strict_refusal_only": 1.0,
+        "s2_broad_with_inexpressible": 0.2564,
+        "inexpressible_cells": 29,
+        "pathology_exposed": "Reclassifying 50 dialect-inexpressible cells as refusals drops Memgraph S2 from 1.0000 to 0.1667 (-0.8333), motivating explicit 4-way partition reporting."
+      }
+    }
+  },
+  "root_causes_meth17": {
+    "headline_external_11_total": 148,
+    "headline_external_11_by_cause": {
+      "RC1_DIALECT_DEFAULT_MODE": 62,
+      "RC2_DIALECT_STAR_LOWER_BOUND": 7,
+      "RC3_RELATIONAL_SET_DEDUP_LO0": 28,
+      "RC4_PREFIX_PARSER_EXEC_GAP": 34,
+      "RC5_UNDOCUMENTED_MODE_OR_CAP": 17
+    },
+    "all_13_rows_total": 168,
+    "all_13_rows_by_cause": {
+      "RC1_DIALECT_DEFAULT_MODE": 80,
+      "RC2_DIALECT_STAR_LOWER_BOUND": 9,
+      "RC3_RELATIONAL_SET_DEDUP_LO0": 28,
+      "RC4_PREFIX_PARSER_EXEC_GAP": 34,
+      "RC5_UNDOCUMENTED_MODE_OR_CAP": 17
+    },
+    "by_engine": {
+      "kuzu": {
+        "RC1_DIALECT_DEFAULT_MODE": 10,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1,
+        "RC5_UNDOCUMENTED_MODE_OR_CAP": 4
+      },
+      "ladybugdb": {
+        "RC1_DIALECT_DEFAULT_MODE": 10,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1,
+        "RC5_UNDOCUMENTED_MODE_OR_CAP": 4
+      },
+      "duckpgq": {
+        "RC3_RELATIONAL_SET_DEDUP_LO0": 28
+      },
+      "neo4j": {
+        "RC1_DIALECT_DEFAULT_MODE": 9,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1
+      },
+      "neo4j-2026": {
+        "RC1_DIALECT_DEFAULT_MODE": 9
+      },
+      "memgraph": {
+        "RC1_DIALECT_DEFAULT_MODE": 9,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1
+      },
+      "apache-age": {
+        "RC1_DIALECT_DEFAULT_MODE": 9,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1
+      },
+      "arcadedb": {
+        "RC1_DIALECT_DEFAULT_MODE": 9,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1,
+        "RC4_PREFIX_PARSER_EXEC_GAP": 17
+      },
+      "falkordb": {
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1,
+        "RC5_UNDOCUMENTED_MODE_OR_CAP": 9
+      },
+      "surrealdb": {
+        "RC1_DIALECT_DEFAULT_MODE": 6
+      },
+      "spanner": {},
+      "grafeo": {
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1,
+        "RC4_PREFIX_PARSER_EXEC_GAP": 17
+      },
+      "samyama-graph": {
+        "RC1_DIALECT_DEFAULT_MODE": 9,
+        "RC2_DIALECT_STAR_LOWER_BOUND": 1
+      }
+    },
+    "rc6_ill_formed_finiteness_bypass": {
+      "surrealdb": {
+        "violated_cells": 3,
+        "behavior": "Executes ill-formed unbounded WALK without restrictor/selector and returns truncated finite result instead of static syntax/semantics error (ISO/IEC 39075 Sec. 5)."
+      },
+      "grafeo": {
+        "violated_cells": 3,
+        "behavior": "Exhausts 3 GB container memory (OOM-kill) during unbounded WALK enumeration instead of static finiteness rejection."
+      }
+    }
+  },
+  "quantifier_accounting": {
+    "inter_dialect_documented_bare_star_1_to_inf": {
+      "engines": [
+        "neo4j",
+        "memgraph",
+        "apache-age",
+        "arcadedb",
+        "falkordb",
+        "kuzu",
+        "ladybugdb",
+        "samyama-graph"
+      ],
+      "count_all_rows": 8,
+      "count_external_headline": 6,
+      "explanation": "openCypher specifies bare `-[:E*]->` as lower bound 1 (`1..inf`), whereas ISO GQL / SQL-PGQ specify bare `*` as `0..inf`. Differing on `*` vs `*0..` in a pure openCypher parser follows openCypher and is NOT an engine bug."
+    },
+    "intra_engine_true_self_contradictions": [
+      {
+        "engine": "neo4j-2026",
+        "construct": "legacy `-[:E*]->` vs QPP `(()-[:E]->())*` in the same engine",
+        "mechanism": "Neo4j 2026.04 interprets bare `*` as `1..inf` in legacy relationship syntax but `0..inf` in GQL Quantified Path Pattern syntax within one query language."
+      },
+      {
+        "engine": "surrealdb",
+        "construct": "`g5-plus-bare` (`+`) vs `g5-plus-explicit` (`{1,}`)",
+        "mechanism": "SurrealDB 3.3.0 GQL endpoint disagrees between `+` and `{1,}` despite ISO/IEC 39075 defining `+` as syntactic sugar for `{1,}`."
+      },
+      {
+        "engine": "grafeo",
+        "construct": "`g5-star-bare` vs `g5-star-explicit` on GQL-prefixed surface",
+        "mechanism": "Grafeo 0.5.40 exposes ISO GQL restrictors/selectors alongside legacy Cypher `*` (`1..inf`), creating mixed-standard defaults when zero-length paths are omitted."
+      },
+      {
+        "engine": "kuzu / ladybugdb",
+        "construct": "unbounded/high-upper-bound walk recursion cap",
+        "mechanism": "Kuzu 0.11.3 and LadybugDB 0.21.2 bound recursive var-length traversal (`max_recursive_rel_depth`, default 30) and silently truncate longer walks without emitting a diagnostic."
+      }
+    ]
+  },
+  "level2_refinement": {
+    "comparable_cells": 128,
+    "conforms_both": 66,
+    "diverges_both": 17,
+    "masked_at_level1_caught_at_level2": 7,
+    "not_projectable_rejected": 35,
+    "unavailable_unnormalisable": 1,
+    "masked_cases": [
+      {
+        "case": "mode-walk-bounded",
+        "engine": "grafeo",
+        "detail": "expected {('e1',): 1, ('e1', 'e2'): 1, ('e1', 'e2', 'e1'): 1, ('e1', 'e2', 'e1', 'e2'): 1}, observed {(): 4}"
+      },
+      {
+        "case": "walk-revisits-same-edge",
+        "engine": "grafeo",
+        "detail": "expected {('e1', 'e1'): 1}, observed {(): 1}"
+      },
+      {
+        "case": "quant-zero-lower-bound",
+        "engine": "grafeo",
+        "detail": "expected {(): 1, ('e1',): 1, ('e2',): 1, ('e1', 'e3'): 1, ('e2', 'e3'): 1}, observed {(): 5}"
+      },
+      {
+        "case": "parallel-edges",
+        "engine": "grafeo",
+        "detail": "expected {('e1',): 1, ('e2',): 1}, observed {(): 2}"
+      },
+      {
+        "case": "direction-any",
+        "engine": "grafeo",
+        "detail": "expected {('e1',): 1, ('e2',): 1, ('e3',): 1}, observed {(): 3}"
+      },
+      {
+        "case": "direction-left",
+        "engine": "grafeo",
+        "detail": "expected {('e1',): 1, ('e2',): 1}, observed {(): 2}"
+      },
+      {
+        "case": "interior-node-unconstrained",
+        "engine": "grafeo",
+        "detail": "expected {('e1', 'e2'): 1}, observed {(): 1}"
+      }
+    ]
+  },
+  "prior_art_matrix_meth18": [
+    {
+      "work": "Deutsch et al. (SIGMOD 2022)",
+      "community": "DB Standards",
+      "executable_gpml_oracle": false,
+      "path_modes_x_selectors_16": true,
+      "differential_multi_dialect": false,
+      "metamorphic_relations": false,
+      "engines_evaluated": 0,
+      "focus": "Normative prose & mathematical exposition of GPML in GQL and SQL/PGQ."
+    },
+    {
+      "work": "PathFinder (ISWC 2024 / arXiv:2306.02194)",
+      "community": "Semantic Web / Graph DB",
+      "executable_gpml_oracle": false,
+      "path_modes_x_selectors_16": true,
+      "differential_multi_dialect": false,
+      "metamorphic_relations": false,
+      "engines_evaluated": 4,
+      "focus": "Formalizes & micro-benchmarks GQL/SQL-PGQ path modes (incl. SHORTEST k) across 4 engines for throughput, not reference-oracle conformance."
+    },
+    {
+      "work": "GDsmith (Hua et al., ISSTA 2023)",
+      "community": "Software Engineering (ISSTA)",
+      "executable_gpml_oracle": false,
+      "path_modes_x_selectors_16": false,
+      "differential_multi_dialect": false,
+      "metamorphic_relations": false,
+      "engines_evaluated": 3,
+      "focus": "Random differential fuzzing of openCypher engines (Neo4j, RedisGraph, Memgraph) for crashes and result mismatches without an ISO GPML reference oracle."
+    },
+    {
+      "work": "Gamera (Zhuang et al., PVLDB 2023)",
+      "community": "DB Testing (PVLDB)",
+      "executable_gpml_oracle": false,
+      "path_modes_x_selectors_16": false,
+      "differential_multi_dialect": true,
+      "metamorphic_relations": true,
+      "engines_evaluated": 5,
+      "focus": "Graph-structure-aware metamorphic fuzzing across Cypher/Gremlin engines; detects self-contradictions without clause-grounded ISO 39075/9075-16 semantics."
+    },
+    {
+      "work": "This Study (gpml-conformance v2.1)",
+      "community": "DB Conformance & E&AB",
+      "executable_gpml_oracle": true,
+      "path_modes_x_selectors_16": true,
+      "differential_multi_dialect": true,
+      "metamorphic_relations": true,
+      "engines_evaluated": 13,
+      "focus": "Clause-traceable executable ISO GPML oracle, 12-vs-16 separation proofs, 13-engine (12-product) L1+L2 conformance & metamorphic audit, root-cause taxonomy, and multi-scale cost."
+    }
+  ]
+}

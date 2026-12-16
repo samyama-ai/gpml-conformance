@@ -1,0 +1,1616 @@
+{
+  "host_telemetry_meth09": {
+    "start": {
+      "load_1m": 2.65,
+      "load_5m": 2.47,
+      "load_15m": 1.6,
+      "cpus": 16
+    },
+    "end": {
+      "load_1m": 3.23,
+      "load_5m": 2.65,
+      "load_15m": 2.06,
+      "cpus": 16
+    }
+  },
+  "live_engines": [
+    {
+      "name": "duckpgq",
+      "version": "1.4.1",
+      "surface": "pgq"
+    },
+    {
+      "name": "kuzu",
+      "version": "0.11.3",
+      "surface": "cypher_common"
+    },
+    {
+      "name": "neo4j",
+      "version": "Neo4j Kernel 5.26.34",
+      "surface": "cypher_common"
+    },
+    {
+      "name": "neo4j-2026",
+      "version": "Neo4j Kernel 2026.04.0",
+      "surface": "cypher_qpp"
+    },
+    {
+      "name": "memgraph",
+      "version": "Memgraph 5.9.0",
+      "surface": "cypher_common"
+    },
+    {
+      "name": "falkordb",
+      "version": "falkordb 7.2.4",
+      "surface": "cypher_common"
+    },
+    {
+      "name": "grafeo",
+      "version": "grafeo 0.6.3",
+      "surface": "cypher_gql_legacy"
+    },
+    {
+      "name": "surrealdb",
+      "version": "surrealdb-4.1.0",
+      "surface": "gql"
+    },
+    {
+      "name": "samyama-graph",
+      "version": "samyama 1.18.0",
+      "surface": "cypher_gql_legacy"
+    }
+  ],
+  "g6_labeled_rpq_separation": {
+    "rpq_loop_ab": {
+      "oracle": {
+        "WALK|ALL": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n2": 1
+          }
+        },
+        "WALK|ANY": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n2": 1
+          }
+        },
+        "WALK|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n2": 1
+          }
+        },
+        "WALK|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n2": 1
+          }
+        },
+        "TRAIL|ALL": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "TRAIL|ANY": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "TRAIL|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "TRAIL|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "ACYCLIC|ALL": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "ACYCLIC|ANY": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "ACYCLIC|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "ACYCLIC|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "SIMPLE|ALL": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "SIMPLE|ANY": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "SIMPLE|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "SIMPLE|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {}
+        }
+      },
+      "engines": {
+        "duckpgq": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY": "DIVERGES(got={},want_part={('n1', 'n2'): 1})",
+          "WALK|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "WALK|ANY SHORTEST": "DIVERGES(got={},want_part={('n1', 'n2'): 1})",
+          "TRAIL|ALL": "REJECTS(Parser Error: syntax error at or near \"TRAIL\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH )",
+          "TRAIL|ANY": "CONFORMS",
+          "TRAIL|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "TRAIL|ANY SHORTEST": "CONFORMS",
+          "ACYCLIC|ALL": "REJECTS(Parser Error: syntax error at or near \"ACYCLIC\"\n\nLINE 1: FROM GRAPH_TABLE(g MATC)",
+          "ACYCLIC|ANY": "CONFORMS",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "ACYCLIC|ANY SHORTEST": "CONFORMS",
+          "SIMPLE|ALL": "REJECTS(Parser Error: syntax error at or near \"SIMPLE\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH)",
+          "SIMPLE|ANY": "CONFORMS",
+          "SIMPLE|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "SIMPLE|ANY SHORTEST": "CONFORMS"
+        },
+        "kuzu": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "DIVERGES(got={('n1', 'n2'): 1},want={})",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "DIVERGES(got={('n1', 'n2'): 1},want={})",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "neo4j": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "neo4j-2026": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "WALK|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "WALK|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ALL": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)"
+        },
+        "memgraph": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "falkordb": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "grafeo": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "WALK|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "WALK|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "TRAIL|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "TRAIL|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "SIMPLE|ALL": "CONFORMS",
+          "SIMPLE|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "SIMPLE|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )"
+        },
+        "surrealdb": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n2'): 1})",
+          "WALK|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "WALK|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "WALK|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)"
+        },
+        "samyama-graph": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "CONFORMS",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "CONFORMS",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "CONFORMS",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "CONFORMS",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "CONFORMS",
+          "ACYCLIC|ALL SHORTEST": "CONFORMS",
+          "ACYCLIC|ANY SHORTEST": "CONFORMS",
+          "SIMPLE|ALL": "CONFORMS",
+          "SIMPLE|ANY": "CONFORMS",
+          "SIMPLE|ALL SHORTEST": "CONFORMS",
+          "SIMPLE|ANY SHORTEST": "CONFORMS"
+        }
+      }
+    },
+    "rpq_fig8_ab": {
+      "oracle": {
+        "WALK|ALL": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n3": 2
+          }
+        },
+        "WALK|ANY": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n3": 1
+          }
+        },
+        "WALK|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n3": 2
+          }
+        },
+        "WALK|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n3": 1
+          }
+        },
+        "TRAIL|ALL": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n3": 2
+          }
+        },
+        "TRAIL|ANY": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n3": 1
+          }
+        },
+        "TRAIL|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {
+            "n1->n3": 2
+          }
+        },
+        "TRAIL|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {
+            "n1->n3": 1
+          }
+        },
+        "ACYCLIC|ALL": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "ACYCLIC|ANY": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "ACYCLIC|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "ACYCLIC|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "SIMPLE|ALL": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "SIMPLE|ANY": {
+          "deterministic": false,
+          "per_partition_count": {}
+        },
+        "SIMPLE|ALL SHORTEST": {
+          "deterministic": true,
+          "pairs": {}
+        },
+        "SIMPLE|ANY SHORTEST": {
+          "deterministic": false,
+          "per_partition_count": {}
+        }
+      },
+      "engines": {
+        "duckpgq": {
+          "WALK|ALL": "DIVERGES(got={},want={('n1', 'n3'): 2})",
+          "WALK|ANY": "DIVERGES(got={},want_part={('n1', 'n3'): 1})",
+          "WALK|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "WALK|ANY SHORTEST": "DIVERGES(got={},want_part={('n1', 'n3'): 1})",
+          "TRAIL|ALL": "REJECTS(Parser Error: syntax error at or near \"TRAIL\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH )",
+          "TRAIL|ANY": "DIVERGES(got={},want_part={('n1', 'n3'): 1})",
+          "TRAIL|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "TRAIL|ANY SHORTEST": "DIVERGES(got={},want_part={('n1', 'n3'): 1})",
+          "ACYCLIC|ALL": "REJECTS(Parser Error: syntax error at or near \"ACYCLIC\"\n\nLINE 1: FROM GRAPH_TABLE(g MATC)",
+          "ACYCLIC|ANY": "CONFORMS",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "ACYCLIC|ANY SHORTEST": "CONFORMS",
+          "SIMPLE|ALL": "REJECTS(Parser Error: syntax error at or near \"SIMPLE\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH)",
+          "SIMPLE|ANY": "CONFORMS",
+          "SIMPLE|ALL SHORTEST": "REJECTS(Not implemented Error: ALL SHORTEST has not been implemented yet.)",
+          "SIMPLE|ANY SHORTEST": "CONFORMS"
+        },
+        "kuzu": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "neo4j": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "neo4j-2026": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "WALK|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "WALK|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "TRAIL|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ALL": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ANY": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)",
+          "SIMPLE|ANY SHORTEST": "REJECTS(CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message:)"
+        },
+        "memgraph": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "falkordb": {
+          "WALK|ALL": "DIVERGES(got={('n1', 'n3'): 1},want={('n1', 'n3'): 2})",
+          "WALK|ANY": "INEXPRESSIBLE",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "INEXPRESSIBLE",
+          "TRAIL|ALL": "DIVERGES(got={('n1', 'n3'): 1},want={('n1', 'n3'): 2})",
+          "TRAIL|ANY": "INEXPRESSIBLE",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ALL": "INEXPRESSIBLE",
+          "ACYCLIC|ANY": "INEXPRESSIBLE",
+          "ACYCLIC|ALL SHORTEST": "INEXPRESSIBLE",
+          "ACYCLIC|ANY SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ALL": "INEXPRESSIBLE",
+          "SIMPLE|ANY": "INEXPRESSIBLE",
+          "SIMPLE|ALL SHORTEST": "INEXPRESSIBLE",
+          "SIMPLE|ANY SHORTEST": "INEXPRESSIBLE"
+        },
+        "grafeo": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "WALK|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "WALK|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "TRAIL|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "TRAIL|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "SIMPLE|ALL": "CONFORMS",
+          "SIMPLE|ANY": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: an ANY path)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )",
+          "SIMPLE|ANY SHORTEST": "REJECTS(HTTP 400: {\"error\":\"bad_request\",\"detail\":\"GRAFEO-Q004: unsupported: a shortest )"
+        },
+        "surrealdb": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "WALK|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "WALK|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "TRAIL|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "ACYCLIC|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ALL": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ANY": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ALL SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)",
+          "SIMPLE|ANY SHORTEST": "REJECTS(HTTP 400: {\"code\":400,\"details\":\"Request problems detected\",\"description\":\"There)"
+        },
+        "samyama-graph": {
+          "WALK|ALL": "CONFORMS",
+          "WALK|ANY": "CONFORMS",
+          "WALK|ALL SHORTEST": "CONFORMS",
+          "WALK|ANY SHORTEST": "CONFORMS",
+          "TRAIL|ALL": "CONFORMS",
+          "TRAIL|ANY": "CONFORMS",
+          "TRAIL|ALL SHORTEST": "CONFORMS",
+          "TRAIL|ANY SHORTEST": "CONFORMS",
+          "ACYCLIC|ALL": "CONFORMS",
+          "ACYCLIC|ANY": "CONFORMS",
+          "ACYCLIC|ALL SHORTEST": "CONFORMS",
+          "ACYCLIC|ANY SHORTEST": "CONFORMS",
+          "SIMPLE|ALL": "DIVERGES(got={('n1', 'n3'): 2},want={})",
+          "SIMPLE|ANY": "DIVERGES(got={('n1', 'n3'): 1},want_part={})",
+          "SIMPLE|ALL SHORTEST": "DIVERGES(got={('n1', 'n3'): 2},want={})",
+          "SIMPLE|ANY SHORTEST": "DIVERGES(got={('n1', 'n3'): 1},want_part={})"
+        }
+      }
+    }
+  },
+  "finbench_multiscale_cost": {
+    "S_100v_400e": {
+      "nodes": 100,
+      "edges": 400,
+      "oracle_reference_counts": {
+        "walk_1_3": 4479,
+        "trail_1_3": 4403,
+        "acyclic_1_3": 2299,
+        "simple_1_3": 2439,
+        "all_shortest_1_5": 344,
+        "any_shortest_1_5": 94
+      },
+      "engines": {
+        "duckpgq": {
+          "load_ms": 333.87,
+          "mem_mb": 575.96,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 92,
+              "median_ms": 8.73,
+              "p95_ms": 9.324,
+              "min_ms": 8.382,
+              "iqr_ms": 0.486,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"TRAIL\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH TRAIL (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE x...\n"
+            },
+            "acyclic_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"ACYCLIC\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH ACYCLIC (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE.."
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"SIMPLE\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH SIMPLE (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE...\n"
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Not implemented Error: ALL SHORTEST has not been implemented yet."
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 93,
+              "median_ms": 8.134,
+              "p95_ms": 8.902,
+              "min_ms": 7.845,
+              "iqr_ms": 0.233,
+              "runs": 5
+            }
+          }
+        },
+        "kuzu": {
+          "load_ms": 157.86,
+          "mem_mb": 605.18,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 4479,
+              "median_ms": 3.973,
+              "p95_ms": 4.612,
+              "min_ms": 3.587,
+              "iqr_ms": 0.487,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 93,
+              "median_ms": 2.457,
+              "p95_ms": 2.561,
+              "min_ms": 2.218,
+              "iqr_ms": 0.333,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j": {
+          "load_ms": 409.49,
+          "mem_mb": 631.0,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 19.968,
+              "p95_ms": 25.206,
+              "min_ms": 18.827,
+              "iqr_ms": 2.027,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 93,
+              "median_ms": 12.494,
+              "p95_ms": 17.647,
+              "min_ms": 11.896,
+              "iqr_ms": 0.306,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j-2026": {
+          "load_ms": 414.99,
+          "mem_mb": 655.0,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 4479,
+              "median_ms": 22.105,
+              "p95_ms": 24.435,
+              "min_ms": 19.212,
+              "iqr_ms": 1.785,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 17.413,
+              "p95_ms": 18.531,
+              "min_ms": 15.427,
+              "iqr_ms": 2.299,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 2299,
+              "median_ms": 15.177,
+              "p95_ms": 16.48,
+              "min_ms": 14.149,
+              "iqr_ms": 1.534,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '(': expected a graph pattern (line 1, column 14 (offset: 13))\n\""
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            },
+            "any_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            }
+          }
+        },
+        "memgraph": {
+          "load_ms": 22.63,
+          "mem_mb": 63.04,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 2.294,
+              "p95_ms": 2.557,
+              "min_ms": 2.24,
+              "iqr_ms": 0.24,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            }
+          }
+        },
+        "falkordb": {
+          "load_ms": 619.3,
+          "mem_mb": 77.04,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 2.013,
+              "p95_ms": 2.09,
+              "min_ms": 1.933,
+              "iqr_ms": 0.013,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            }
+          }
+        },
+        "grafeo": {
+          "load_ms": 1511.75,
+          "mem_mb": 38.15,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 4479,
+              "median_ms": 4.147,
+              "p95_ms": 4.287,
+              "min_ms": 3.894,
+              "iqr_ms": 0.206,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 4.724,
+              "p95_ms": 5.261,
+              "min_ms": 4.663,
+              "iqr_ms": 0.453,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 2299,
+              "median_ms": 3.811,
+              "p95_ms": 3.945,
+              "min_ms": 3.62,
+              "iqr_ms": 0.112,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 2439,
+              "median_ms": 4.106,
+              "p95_ms": 4.285,
+              "min_ms": 3.836,
+              "iqr_ms": 0.249,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 344,
+              "median_ms": 237.132,
+              "p95_ms": 240.503,
+              "min_ms": 221.363,
+              "iqr_ms": 10.194,
+              "runs": 5
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 94,
+              "median_ms": 102.456,
+              "p95_ms": 103.708,
+              "min_ms": 101.565,
+              "iqr_ms": 1.166,
+              "runs": 5
+            }
+          }
+        },
+        "surrealdb": {
+          "load_ms": 22356.34,
+          "mem_mb": 60.38,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 79.562,
+              "p95_ms": 80.291,
+              "min_ms": 76.794,
+              "iqr_ms": 0.696,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 79.372,
+              "p95_ms": 80.098,
+              "min_ms": 77.814,
+              "iqr_ms": 0.597,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 2299,
+              "median_ms": 64.853,
+              "p95_ms": 66.471,
+              "min_ms": 63.979,
+              "iqr_ms": 1.316,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 2439,
+              "median_ms": 66.489,
+              "p95_ms": 67.359,
+              "min_ms": 65.193,
+              "iqr_ms": 0.899,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 344,
+              "median_ms": 53.35,
+              "p95_ms": 55.574,
+              "min_ms": 52.322,
+              "iqr_ms": 0.637,
+              "runs": 5
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 94,
+              "median_ms": 50.566,
+              "p95_ms": 52.614,
+              "min_ms": 49.102,
+              "iqr_ms": 2.685,
+              "runs": 5
+            }
+          }
+        },
+        "samyama-graph": {
+          "load_ms": 21.43,
+          "mem_mb": 144.1,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 4479,
+              "median_ms": 3.825,
+              "p95_ms": 4.579,
+              "min_ms": 3.782,
+              "iqr_ms": 0.209,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 4403,
+              "median_ms": 3.993,
+              "p95_ms": 4.303,
+              "min_ms": 3.807,
+              "iqr_ms": 0.083,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 2299,
+              "median_ms": 2.951,
+              "p95_ms": 3.069,
+              "min_ms": 2.9,
+              "iqr_ms": 0.048,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 2439,
+              "median_ms": 3.058,
+              "p95_ms": 3.36,
+              "min_ms": 3.03,
+              "iqr_ms": 0.055,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 344,
+              "median_ms": 161.045,
+              "p95_ms": 172.444,
+              "min_ms": 156.839,
+              "iqr_ms": 9.565,
+              "runs": 5
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 94,
+              "median_ms": 165.286,
+              "p95_ms": 171.357,
+              "min_ms": 152.503,
+              "iqr_ms": 8.88,
+              "runs": 5
+            }
+          }
+        }
+      }
+    },
+    "M_500v_2500e": {
+      "nodes": 500,
+      "edges": 2500,
+      "oracle_reference_counts": {
+        "walk_1_3": 7575,
+        "trail_1_3": 7504,
+        "acyclic_1_3": 5783,
+        "simple_1_3": 5873,
+        "all_shortest_1_5": 2163,
+        "any_shortest_1_5": 484
+      },
+      "engines": {
+        "duckpgq": {
+          "load_ms": 1961.24,
+          "mem_mb": 605.18,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 474,
+              "median_ms": 9.499,
+              "p95_ms": 10.18,
+              "min_ms": 8.581,
+              "iqr_ms": 0.847,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"TRAIL\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH TRAIL (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE x...\n"
+            },
+            "acyclic_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"ACYCLIC\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH ACYCLIC (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE.."
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"SIMPLE\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH SIMPLE (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE...\n"
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Not implemented Error: ALL SHORTEST has not been implemented yet."
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 483,
+              "median_ms": 9.203,
+              "p95_ms": 10.025,
+              "min_ms": 8.809,
+              "iqr_ms": 0.892,
+              "runs": 5
+            }
+          }
+        },
+        "kuzu": {
+          "load_ms": 146.59,
+          "mem_mb": 642.05,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 7575,
+              "median_ms": 6.057,
+              "p95_ms": 6.138,
+              "min_ms": 5.972,
+              "iqr_ms": 0.039,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 483,
+              "median_ms": 3.518,
+              "p95_ms": 4.128,
+              "min_ms": 2.883,
+              "iqr_ms": 0.13,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j": {
+          "load_ms": 604.97,
+          "mem_mb": 660.4,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 11.167,
+              "p95_ms": 14.993,
+              "min_ms": 9.488,
+              "iqr_ms": 2.137,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 483,
+              "median_ms": 19.704,
+              "p95_ms": 22.937,
+              "min_ms": 16.713,
+              "iqr_ms": 1.688,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j-2026": {
+          "load_ms": 621.03,
+          "mem_mb": 707.8,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 7575,
+              "median_ms": 10.552,
+              "p95_ms": 11.398,
+              "min_ms": 10.013,
+              "iqr_ms": 0.525,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 16.982,
+              "p95_ms": 17.703,
+              "min_ms": 16.558,
+              "iqr_ms": 0.994,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 5783,
+              "median_ms": 9.009,
+              "p95_ms": 11.047,
+              "min_ms": 8.656,
+              "iqr_ms": 0.325,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '(': expected a graph pattern (line 1, column 14 (offset: 13))\n\""
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            },
+            "any_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            }
+          }
+        },
+        "memgraph": {
+          "load_ms": 96.35,
+          "mem_mb": 75.95,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 2.774,
+              "p95_ms": 3.064,
+              "min_ms": 2.394,
+              "iqr_ms": 0.591,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            }
+          }
+        },
+        "falkordb": {
+          "load_ms": 3735.26,
+          "mem_mb": 78.74,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 3.011,
+              "p95_ms": 3.332,
+              "min_ms": 2.829,
+              "iqr_ms": 0.289,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            }
+          }
+        },
+        "grafeo": {
+          "load_ms": 9213.41,
+          "mem_mb": 18.51,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 7575,
+              "median_ms": 5.158,
+              "p95_ms": 5.454,
+              "min_ms": 4.845,
+              "iqr_ms": 0.161,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 6.215,
+              "p95_ms": 6.535,
+              "min_ms": 6.03,
+              "iqr_ms": 0.321,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 5783,
+              "median_ms": 5.471,
+              "p95_ms": 5.776,
+              "min_ms": 5.294,
+              "iqr_ms": 0.171,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 5873,
+              "median_ms": 5.711,
+              "p95_ms": 5.874,
+              "min_ms": 5.495,
+              "iqr_ms": 0.252,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "HTTP 408: {\"error\":\"timeout\",\"detail\":null}"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 484,
+              "median_ms": 13016.062,
+              "p95_ms": 13208.964,
+              "min_ms": 12933.898,
+              "iqr_ms": 140.572,
+              "runs": 5
+            }
+          }
+        },
+        "surrealdb": {
+          "load_ms": 134614.73,
+          "mem_mb": 83.88,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 118.273,
+              "p95_ms": 119.567,
+              "min_ms": 116.979,
+              "iqr_ms": 0.605,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 118.038,
+              "p95_ms": 118.229,
+              "min_ms": 115.496,
+              "iqr_ms": 0.133,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 5783,
+              "median_ms": 102.698,
+              "p95_ms": 105.725,
+              "min_ms": 102.342,
+              "iqr_ms": 1.736,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 5873,
+              "median_ms": 102.381,
+              "p95_ms": 105.01,
+              "min_ms": 101.83,
+              "iqr_ms": 0.924,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 2163,
+              "median_ms": 128.956,
+              "p95_ms": 132.982,
+              "min_ms": 127.021,
+              "iqr_ms": 1.669,
+              "runs": 5
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 484,
+              "median_ms": 66.605,
+              "p95_ms": 68.274,
+              "min_ms": 64.849,
+              "iqr_ms": 1.362,
+              "runs": 5
+            }
+          }
+        },
+        "samyama-graph": {
+          "load_ms": 98.36,
+          "mem_mb": 427.1,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 7575,
+              "median_ms": 5.841,
+              "p95_ms": 6.382,
+              "min_ms": 5.382,
+              "iqr_ms": 0.399,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 7504,
+              "median_ms": 5.701,
+              "p95_ms": 6.015,
+              "min_ms": 5.391,
+              "iqr_ms": 0.131,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 5783,
+              "median_ms": 4.955,
+              "p95_ms": 5.62,
+              "min_ms": 4.849,
+              "iqr_ms": 0.167,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 5873,
+              "median_ms": 4.995,
+              "p95_ms": 5.958,
+              "min_ms": 4.682,
+              "iqr_ms": 0.37,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 2163,
+              "median_ms": 355.073,
+              "p95_ms": 389.902,
+              "min_ms": 342.165,
+              "iqr_ms": 10.305,
+              "runs": 5
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 484,
+              "median_ms": 395.067,
+              "p95_ms": 445.43,
+              "min_ms": 349.711,
+              "iqr_ms": 13.185,
+              "runs": 5
+            }
+          }
+        }
+      }
+    },
+    "L_2500v_12500e": {
+      "nodes": 2500,
+      "edges": 12500,
+      "oracle_reference_counts": {},
+      "engines": {
+        "duckpgq": {
+          "load_ms": 11306.21,
+          "mem_mb": 642.05,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 2081,
+              "median_ms": 20.593,
+              "p95_ms": 22.075,
+              "min_ms": 17.708,
+              "iqr_ms": 1.056,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"TRAIL\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH TRAIL (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE x...\n"
+            },
+            "acyclic_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"ACYCLIC\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH ACYCLIC (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE.."
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Parser Error: syntax error at or near \"SIMPLE\"\n\nLINE 1: FROM GRAPH_TABLE(g MATCH SIMPLE (x:Account)-[e:Transfer]->{1,3}(y:Account) WHERE...\n"
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "Not implemented Error: ALL SHORTEST has not been implemented yet."
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 2429,
+              "median_ms": 18.199,
+              "p95_ms": 18.724,
+              "min_ms": 15.77,
+              "iqr_ms": 0.64,
+              "runs": 5
+            }
+          }
+        },
+        "kuzu": {
+          "load_ms": 188.63,
+          "mem_mb": 642.05,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 10357,
+              "median_ms": 7.633,
+              "p95_ms": 9.46,
+              "min_ms": 7.304,
+              "iqr_ms": 0.545,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 2429,
+              "median_ms": 5.605,
+              "p95_ms": 5.846,
+              "min_ms": 5.286,
+              "iqr_ms": 0.415,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j": {
+          "load_ms": 1340.91,
+          "mem_mb": 690.6,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 10278,
+              "median_ms": 19.049,
+              "p95_ms": 26.273,
+              "min_ms": 12.087,
+              "iqr_ms": 7.185,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "OK",
+              "returned_count": 2429,
+              "median_ms": 77.909,
+              "p95_ms": 104.382,
+              "min_ms": 64.81,
+              "iqr_ms": 23.9,
+              "runs": 5
+            }
+          }
+        },
+        "neo4j-2026": {
+          "load_ms": 1268.13,
+          "mem_mb": 742.9,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 10357,
+              "median_ms": 10.692,
+              "p95_ms": 13.668,
+              "min_ms": 10.438,
+              "iqr_ms": 2.198,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 10278,
+              "median_ms": 19.482,
+              "p95_ms": 27.711,
+              "min_ms": 11.999,
+              "iqr_ms": 6.581,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 8540,
+              "median_ms": 11.661,
+              "p95_ms": 13.853,
+              "min_ms": 11.104,
+              "iqr_ms": 1.191,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '(': expected a graph pattern (line 1, column 14 (offset: 13))\n\""
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            },
+            "any_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "{neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'REPEATABLE': expected '(', 'allShortestPaths' or 'shortestPath'"
+            }
+          }
+        },
+        "memgraph": {
+          "load_ms": 525.22,
+          "mem_mb": 126.5,
+          "workloads": {
+            "walk_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 10278,
+              "median_ms": 3.181,
+              "p95_ms": 3.395,
+              "min_ms": 2.98,
+              "iqr_ms": 0.231,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "simple_1_3": {
+              "status": "INEXPRESSIBLE"
+            },
+            "all_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            },
+            "any_shortest_1_5": {
+              "status": "INEXPRESSIBLE"
+            }
+          }
+        },
+        "samyama-graph": {
+          "load_ms": 537.33,
+          "mem_mb": 495.4,
+          "workloads": {
+            "walk_1_3": {
+              "status": "OK",
+              "returned_count": 10357,
+              "median_ms": 8.064,
+              "p95_ms": 9.144,
+              "min_ms": 7.53,
+              "iqr_ms": 0.595,
+              "runs": 5
+            },
+            "trail_1_3": {
+              "status": "OK",
+              "returned_count": 10278,
+              "median_ms": 7.674,
+              "p95_ms": 7.762,
+              "min_ms": 7.447,
+              "iqr_ms": 0.222,
+              "runs": 5
+            },
+            "acyclic_1_3": {
+              "status": "OK",
+              "returned_count": 8540,
+              "median_ms": 8.323,
+              "p95_ms": 8.625,
+              "min_ms": 7.664,
+              "iqr_ms": 0.634,
+              "runs": 5
+            },
+            "simple_1_3": {
+              "status": "OK",
+              "returned_count": 8574,
+              "median_ms": 7.643,
+              "p95_ms": 8.936,
+              "min_ms": 7.358,
+              "iqr_ms": 0.458,
+              "runs": 5
+            },
+            "all_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "HTTP 400: {\"error\":\"[Samyama.ClientError.Statement.PlanningFailed] Planning error: variable-length pattern produced more than 1000000 paths;"
+            },
+            "any_shortest_1_5": {
+              "status": "REJECTS_OR_TIMEOUT",
+              "error": "HTTP 400: {\"error\":\"[Samyama.ClientError.Statement.PlanningFailed] Planning error: variable-length pattern produced more than 1000000 paths;"
+            }
+          }
+        }
+      }
+    }
+  }
+}
