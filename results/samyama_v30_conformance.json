@@ -1,0 +1,37 @@
+{
+  "total_cases": 84,
+  "samyama_84_cell_verdicts": {
+    "CONFORMS": 80,
+    "DIVERGES": 3,
+    "INEXPRESSIBLE": 1
+  },
+  "samyama_84_cell_failures": [
+    {
+      "case": "mode-trail-bounded",
+      "reason": "expected {('m', 'n'): 1, ('m', 'm'): 1}, observed {('m', 'n'): 2, ('m', 'm'): 2}",
+      "query": "MATCH p=(x:N)-[:E*1..4]->(y:N) WHERE x.name='m' RETURN x.eid AS s, y.eid AS t"
+    },
+    {
+      "case": "self-loop-trail",
+      "reason": "expected {('x', 'x'): 2, ('x', 'y'): 2}, observed {('x', 'x'): 3, ('x', 'y'): 2}",
+      "query": "MATCH p=(u:N)-[:E*1..2]->(v:N) WHERE u.name='x' RETURN u.eid AS s, v.eid AS t"
+    },
+    {
+      "case": "paper-trail-unbounded",
+      "reason": "expected {('a6', 'a2'): 3}, observed {('a6', 'a2'): 8}",
+      "query": "MATCH p=(a:Account)-[:Transfer*0..8]->(b:Account) WHERE a.owner='Dave' AND b.owner='Aretha' RETURN a.eid AS s, b.eid AS t"
+    }
+  ],
+  "rpq_16_mode_separation": {
+    "rpq_loop_ab": {
+      "conforms": 16,
+      "total": 16,
+      "failures": []
+    },
+    "rpq_fig8_ab": {
+      "conforms": 16,
+      "total": 16,
+      "failures": []
+    }
+  }
+}

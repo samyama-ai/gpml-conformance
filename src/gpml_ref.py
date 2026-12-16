@@ -254,7 +254,7 @@ class QuantifiedSegment:
     hi: int
 
 
-def resolve_bound(graph: PropertyGraph, hi: int, restrictor: str, selector: str) -> int:
+def resolve_bound(graph: PropertyGraph, hi: int, restrictor: str, selector: str, lo: int = 0) -> int:
     """A finite enumeration bound for an unbounded quantifier.
 
     Sec. 5: an unbounded quantifier must lie in the scope of a restrictor or a
@@ -262,8 +262,10 @@ def resolve_bound(graph: PropertyGraph, hi: int, restrictor: str, selector: str)
 
       TRAIL             at most |E| edges, since no edge repeats
       ACYCLIC, SIMPLE   at most |N| edges (|N|-1, plus one to close a simple cycle)
-      WALK + SHORTEST   a shortest walk between two nodes is a simple path, so at
-                        most |N|-1 edges; longer walks cannot be selected
+      WALK + SHORTEST   within one quantified segment of lower bound lo, after lo
+                        mandatory steps a shortest continuation visits each of the |N|
+                        nodes at most once (including |N|-edge closed cycles when lo=1),
+                        so at most |N| + max(lo - 1, 0) edges in that segment
       WALK + ALL/ANY    unbounded and *not* finitely specifiable. ALL is rejected
                         by the standard itself; ANY is admitted by the standard
                         but its admissible set is infinite, so no finite oracle
@@ -276,7 +278,7 @@ def resolve_bound(graph: PropertyGraph, hi: int, restrictor: str, selector: str)
     if restrictor in ("ACYCLIC", "SIMPLE"):
         return len(graph.nodes)
     if "SHORTEST" in selector:
-        return max(len(graph.nodes) - 1, 0)
+        return len(graph.nodes) + max(lo - 1, 0)
     raise ValueError(
         "unbounded quantifier under WALK with a non-shortest selector has no "
         "finite reference answer; the standard forbids the ALL case outright"
@@ -303,7 +305,7 @@ def match(graph: PropertyGraph, pat: PathPattern) -> SelectorResult:
     frontier = [Path((s,), ()) for s in starts]
 
     for seg in pat.segments:
-        hi = resolve_bound(graph, seg.hi, pat.restrictor, pat.selector)
+        hi = resolve_bound(graph, seg.hi, pat.restrictor, pat.selector, seg.lo)
         frontier = _expand_segment(graph, frontier, seg, pat.restrictor, hi)
 
     kept = [p for p in frontier if satisfies_restrictor(p, pat.restrictor)]
