@@ -1,7 +1,307 @@
 {
   "combinations": 16,
+  "general_gpml": {
+    "observable_classes": 16,
+    "pairs_separated": 120,
+    "pairs_total": 120,
+    "unseparated": []
+  },
   "observable_classes": 12,
   "pairs": 120,
+  "regime_b_lo_ge_2": {
+    "newly_separated_from_regime_a": {
+      "('TRAIL', 'ALL SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ],
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      },
+      "('TRAIL', 'ANY SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ],
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      },
+      "('WALK', 'ALL SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      },
+      "('WALK', 'ALL SHORTEST')|('TRAIL', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      },
+      "('WALK', 'ANY SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      },
+      "('WALK', 'ANY SHORTEST')|('TRAIL', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "E"
+          ]
+        ],
+        "nodes": 2,
+        "quantifier": [
+          2,
+          2
+        ],
+        "regime": "single_segment_lo_ge_2"
+      }
+    },
+    "observable_classes": 16,
+    "pairs_separated": 120,
+    "pattern_probes": 60
+  },
+  "regime_c_edge_labeled_rpq": {
+    "graphs_enumerated": 2,
+    "newly_separated_from_regime_a": {
+      "('TRAIL', 'ALL SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            1,
+            2
+          ],
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "('TRAIL', 'ANY SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            1,
+            2
+          ],
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "('WALK', 'ALL SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            2,
+            2
+          ],
+          [
+            "B",
+            1,
+            1
+          ]
+        ]
+      },
+      "('WALK', 'ALL SHORTEST')|('TRAIL', 'ALL SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            2,
+            2
+          ],
+          [
+            "B",
+            1,
+            1
+          ]
+        ]
+      },
+      "('WALK', 'ANY SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            2,
+            2
+          ],
+          [
+            "B",
+            1,
+            1
+          ]
+        ]
+      },
+      "('WALK', 'ANY SHORTEST')|('TRAIL', 'ANY SHORTEST')": {
+        "anchor": "a",
+        "edges": [
+          [
+            "a",
+            "a",
+            "A"
+          ],
+          [
+            "a",
+            "a",
+            "B"
+          ]
+        ],
+        "nodes": 2,
+        "regime": "edge_labeled_concatenation",
+        "segments": [
+          [
+            "A",
+            2,
+            2
+          ],
+          [
+            "B",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "observable_classes_with_regime_a": 16,
+    "pattern_probes": 6
+  },
   "separated": 114,
   "sweep": {
     "graphs_enumerated": 22474,
@@ -78,1692 +378,1944 @@
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "a",
-          "c"
+          "c",
+          "E"
         ],
         [
           "b",
-          "c"
+          "c",
+          "E"
         ]
       ],
       "nodes": 3,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ALL')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "a",
-          "c"
+          "c",
+          "E"
         ],
         [
           "b",
-          "c"
+          "c",
+          "E"
         ]
       ],
       "nodes": 3,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('ACYCLIC', 'ANY')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ALL SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ALL')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ALL')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ALL')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ANY')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('SIMPLE', 'ANY')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL SHORTEST')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('TRAIL', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ALL')|('TRAIL', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('TRAIL', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('TRAIL', 'ANY')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('TRAIL', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('TRAIL', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL SHORTEST')|('WALK', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('TRAIL', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('TRAIL', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('TRAIL', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('WALK', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('WALK', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ALL')|('WALK', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "b"
+          "b",
+          "E"
         ],
         [
           "b",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('TRAIL', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('TRAIL', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY SHORTEST')|('TRAIL', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ],
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('ACYCLIC', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('ACYCLIC', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('ACYCLIC', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('ACYCLIC', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('SIMPLE', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('SIMPLE', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('SIMPLE', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('SIMPLE', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('TRAIL', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('TRAIL', 'ALL')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('TRAIL', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('TRAIL', 'ANY')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('WALK', 'ALL SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     },
     "('WALK', 'ANY')|('WALK', 'ANY SHORTEST')": {
       "anchor": "a",
       "edges": [
         [
           "a",
-          "a"
+          "a",
+          "E"
         ]
       ],
       "nodes": 2,
       "quantifier": [
         1,
         2
-      ]
+      ],
+      "regime": "single_segment_lo1"
     }
   }
 }

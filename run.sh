@@ -38,6 +38,7 @@ docker run -d --name cf-falkor -p 6380:6379 falkordb/falkordb:latest >/dev/null
 # in its column would read ENGINE_UNAVAILABLE instead of being measured. The cap keeps
 # the kill inside the container rather than on the host.
 docker run -d --name cf-grafeo --memory=3g --restart=unless-stopped \
+  -e GRAFEO_ALLOW_UNAUTHENTICATED=true \
   -p 7475:7474 grafeo/grafeo-server:latest >/dev/null
 docker run -d --name cf-surreal -p 8010:8000 surrealdb/surrealdb:latest \
   start --user root --pass root >/dev/null
@@ -83,8 +84,10 @@ echo "== level 2: edge-sequence refinement"
 echo "== metamorphic self-consistency"
 "$PYBIN" src/run_metamorphic.py
 
-echo "== summary"
+echo "== summary, root causes & figures"
+"$PYBIN" src/root_causes.py
 "$PYBIN" src/summarise.py
+"$PYBIN" src/figures.py
 "$PYBIN" src/report.py
 
 echo

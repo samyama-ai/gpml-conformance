@@ -445,20 +445,18 @@ Two ways of writing one quantifier, which the standard says mean the same thing.
 | grafeo | **differ** | same |
 | samyama-graph | **differ** | same |
 
-## S6 — how much of the grid any graph can tell apart
+## S6 — observable classes by syntactic regime
 
-The standard defines 16 restrictor x selector combinations. Over an exhaustive sweep of 22,474 directed multigraphs and 350,580 pattern probes, 114 of 120 cell pairs have a separating witness and 6 have none. **12 observable classes.**
+The standard defines 16 restrictor x selector combinations. For single-segment homogeneous reachability (`lo <= 1`), an exhaustive sweep of 22,474 directed multigraphs and 350,580 pattern probes separates 114 of 120 cell pairs (**12 observable classes**). Once either `lo >= 2` or edge-labeled concatenation `(x)-[:A]->...-[:B]->(y)` is allowed, all **120 of 120 pairs** separate (**16 observable classes**).
 
-| combinations with no separating witness |
+| Regime-A combinations without single-segment `lo <= 1` witness (all separated under `lo >= 2` or labeled RPQ) |
 |---|
-| `WALK ALL SHORTEST` = `TRAIL ALL SHORTEST` |
-| `WALK ALL SHORTEST` = `SIMPLE ALL SHORTEST` |
-| `WALK ANY SHORTEST` = `TRAIL ANY SHORTEST` |
-| `WALK ANY SHORTEST` = `SIMPLE ANY SHORTEST` |
-| `TRAIL ALL SHORTEST` = `SIMPLE ALL SHORTEST` |
-| `TRAIL ANY SHORTEST` = `SIMPLE ANY SHORTEST` |
-
-A shortest path is already simple, so the restrictor is unobservable under a shortest selector except for ACYCLIC, which forbids the closed walk the others allow. This bounds what S3 can mean: a construct cannot show more answer classes than the semantics has.
+| `WALK ALL SHORTEST` = `TRAIL ALL SHORTEST` (single-segment `lo <= 1` only) |
+| `WALK ALL SHORTEST` = `SIMPLE ALL SHORTEST` (single-segment `lo <= 1` only) |
+| `WALK ANY SHORTEST` = `TRAIL ANY SHORTEST` (single-segment `lo <= 1` only) |
+| `WALK ANY SHORTEST` = `SIMPLE ANY SHORTEST` (single-segment `lo <= 1` only) |
+| `TRAIL ALL SHORTEST` = `SIMPLE ALL SHORTEST` (single-segment `lo <= 1` only) |
+| `TRAIL ANY SHORTEST` = `SIMPLE ANY SHORTEST` (single-segment `lo <= 1` only) |
 
 
 ## Metamorphic self-consistency

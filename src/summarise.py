@@ -165,15 +165,13 @@ def _write_readme_scorecard(summary, engines, ver, acc, s4, sep):
     if sep:
         L.append("")
         L.append(f"The standard defines {sep['combinations']} restrictor x selector "
-                 f"combinations. Over an exhaustive sweep of "
-                 f"{sep['sweep']['graphs_enumerated']:,} directed multigraphs, "
-                 f"{sep['pairs_separated']} of {sep['pairs']} cell pairs have a "
-                 f"separating witness and "
-                 f"{sep['pairs'] - sep['pairs_separated']} have none: "
-                 f"**{sep['observable_classes']} of {sep['combinations']} combinations "
-                 f"are observably different.** A shortest path is already simple, so "
-                 f"the restrictor is unobservable under a shortest selector except for "
-                 f"ACYCLIC.")
+                 f"combinations. For single-segment homogeneous reachability (`lo <= 1`) over "
+                 f"an exhaustive sweep of {sep['sweep']['graphs_enumerated']:,} directed multigraphs, "
+                 f"{sep['pairs_separated']} of {sep['pairs']} cell pairs separate into "
+                 f"**{sep['observable_classes']} of {sep['combinations']} observable classes**; "
+                 f"introducing quantifier lower bounds `lo >= 2` or edge-labeled path concatenations "
+                 f"breaks all {sep['pairs'] - sep['pairs_separated']} remaining ties and separates "
+                 f"**all {sep.get('general_observable_classes', 16)} of {sep['combinations']} combinations**.")
     L.append("")
     L.append(end)
     out = text[:text.index(begin)] + "\n".join(L) + text[text.index(end) + len(end):]
@@ -399,24 +397,26 @@ def main():
         s6 = {"observable_classes": sep["observable_classes"],
               "combinations": sep["combinations"],
               "pairs_separated": sep["separated"], "pairs": sep["pairs"],
-              "unobservable": sep["unobservable"], "sweep": sep["sweep"]}
-        L.append("\n## S6 — how much of the grid any graph can tell apart\n")
+              "unobservable": sep["unobservable"], "sweep": sep["sweep"],
+              "regime_b_lo_ge_2_classes": (sep.get("regime_b_lo_ge_2") or {}).get("observable_classes"),
+              "regime_b_pairs_separated": (sep.get("regime_b_lo_ge_2") or {}).get("pairs_separated"),
+              "regime_c_labeled_rpq_classes": (sep.get("regime_c_edge_labeled_rpq") or {}).get("observable_classes_with_regime_a"),
+              "regime_c_ties_broken": len((sep.get("regime_c_edge_labeled_rpq") or {}).get("newly_separated_from_regime_a", {})),
+              "general_observable_classes": (sep.get("general_gpml") or {}).get("observable_classes"),
+              "general_pairs_separated": (sep.get("general_gpml") or {}).get("pairs_separated")}
+        L.append("\n## S6 — observable classes by syntactic regime\n")
         L.append(f"The standard defines {sep['combinations']} restrictor x selector "
-                 f"combinations. Over an exhaustive sweep of "
+                 f"combinations. For single-segment homogeneous reachability (`lo <= 1`), an exhaustive sweep of "
                  f"{sep['sweep']['graphs_enumerated']:,} directed multigraphs and "
-                 f"{sep['sweep']['pattern_probes']:,} pattern probes, "
-                 f"{sep['separated']} of {sep['pairs']} cell pairs have a separating "
-                 f"witness and {sep['pairs'] - sep['separated']} have none. "
-                 f"**{sep['observable_classes']} observable classes.**\n")
-        L.append("| combinations with no separating witness |")
+                 f"{sep['sweep']['pattern_probes']:,} pattern probes separates "
+                 f"{sep['separated']} of {sep['pairs']} cell pairs (**{sep['observable_classes']} observable classes**). "
+                 f"Once either `lo >= 2` or edge-labeled concatenation `(x)-[:A]->...-[:B]->(y)` is allowed, "
+                 f"all **{s6['general_pairs_separated']} of {sep['pairs']} pairs** separate (**{s6['general_observable_classes']} observable classes**).\n")
+        L.append("| Regime-A combinations without single-segment `lo <= 1` witness (all separated under `lo >= 2` or labeled RPQ) |")
         L.append("|---|")
         for a, b in sep["unobservable"]:
-            L.append(f"| `{a[0]} {a[1]}` = `{b[0]} {b[1]}` |")
-        L.append("\nA shortest path is already simple, so the restrictor is "
-                 "unobservable under a shortest selector except for ACYCLIC, which "
-                 "forbids the closed walk the others allow. This bounds what S3 can "
-                 "mean: a construct cannot show more answer classes than the semantics "
-                 "has.\n")
+            L.append(f"| `{a[0]} {a[1]}` = `{b[0]} {b[1]}` (single-segment `lo <= 1` only) |")
+        L.append("")
 
     L.append("\n## Metamorphic self-consistency\n")
     L.append("These need no reference semantics: they hold under WALK, TRAIL, ACYCLIC "
@@ -549,8 +549,61 @@ def main():
                 "s2": (round(acc[e]["DIVERGES"] /
                              (acc[e]["DIVERGES"] + acc[e]["REJECTS"]), 4)
                        if acc[e]["DIVERGES"] + acc[e]["REJECTS"] else None),
+                "s2_with_inexpressible": (round(acc[e]["DIVERGES"] /
+                             (acc[e]["DIVERGES"] + acc[e]["REJECTS"] + acc[e]["INEXPRESSIBLE"]), 4)
+                       if acc[e]["DIVERGES"] + acc[e]["REJECTS"] + acc[e]["INEXPRESSIBLE"] else None),
+                "accuracy_expressible": (round(acc[e]["CONFORMS"] /
+                             (acc[e]["CONFORMS"] + acc[e]["DIVERGES"] + acc[e]["REJECTS"]), 4)
+                       if acc[e]["CONFORMS"] + acc[e]["DIVERGES"] + acc[e]["REJECTS"] else None),
             } for e in engines},
     }
+    rc_path = os.path.join(HERE, "results", "root_causes.json")
+    if os.path.exists(rc_path):
+        rc_obj = json.load(open(rc_path))
+        summary["root_causes_meth17"] = rc_obj["root_causes_meth17"]
+        summary["denominators"] = rc_obj["denominators"]
+        summary["metrics_meth16"] = rc_obj["metrics_meth16"]
+        summary["quantifier_accounting"] = rc_obj["quantifier_accounting"]
+    sr_path = os.path.join(HERE, "results", "scale_and_rpq.json")
+    if os.path.exists(sr_path):
+        sr_obj = json.load(open(sr_path))
+        fin = sr_obj.get("finbench_multiscale_cost", {})
+        s_s = fin.get("S_100v_400e", {})
+        s_m = fin.get("M_500v_2500e", {})
+        s_l = fin.get("L_2500v_12500e", {})
+        dpq_s = s_s.get("engines", {}).get("duckpgq", {}).get("workloads", {}).get("walk_1_3", {}).get("returned_count")
+        orc_s = s_s.get("oracle_reference_counts", {}).get("walk_1_3")
+        dpq_m = s_m.get("engines", {}).get("duckpgq", {}).get("workloads", {}).get("walk_1_3", {}).get("returned_count")
+        orc_m = s_m.get("oracle_reference_counts", {}).get("walk_1_3")
+        dpq_l = s_l.get("engines", {}).get("duckpgq", {}).get("workloads", {}).get("walk_1_3", {}).get("returned_count")
+        kz_l = s_l.get("engines", {}).get("kuzu", {}).get("workloads", {}).get("walk_1_3", {}).get("returned_count")
+        grf_s = s_s.get("engines", {}).get("grafeo", {}).get("workloads", {}).get("any_shortest_1_5", {}).get("median_ms")
+        grf_m = s_m.get("engines", {}).get("grafeo", {}).get("workloads", {}).get("any_shortest_1_5", {}).get("median_ms")
+        summary["multiscale_and_rpq"] = {
+            "n_live_engines": len(sr_obj.get("live_engines", [])),
+            "s_oracle_walk_1_3": orc_s,
+            "s_oracle_trail_1_3": s_s.get("oracle_reference_counts", {}).get("trail_1_3"),
+            "s_oracle_acyclic_1_3": s_s.get("oracle_reference_counts", {}).get("acyclic_1_3"),
+            "s_oracle_simple_1_3": s_s.get("oracle_reference_counts", {}).get("simple_1_3"),
+            "s_duckpgq_walk_1_3": dpq_s,
+            "s_duckpgq_drop_fraction": round(1.0 - (dpq_s / orc_s), 4) if (dpq_s and orc_s) else None,
+            "m_oracle_walk_1_3": orc_m,
+            "m_duckpgq_walk_1_3": dpq_m,
+            "m_duckpgq_drop_fraction": round(1.0 - (dpq_m / orc_m), 4) if (dpq_m and orc_m) else None,
+            "l_reference_walk_1_3": kz_l,
+            "l_duckpgq_walk_1_3": dpq_l,
+            "l_duckpgq_drop_fraction": round(1.0 - (dpq_l / kz_l), 4) if (dpq_l and kz_l) else None,
+            "grafeo_any_shortest_s_ms": grf_s,
+            "grafeo_any_shortest_m_ms": grf_m,
+            "grafeo_any_shortest_blowup_x": round(grf_m / grf_s, 1) if (grf_s and grf_m) else None,
+            "l_memgraph_trail_ms": s_l.get("engines", {}).get("memgraph", {}).get("workloads", {}).get("trail_1_3", {}).get("median_ms"),
+            "l_kuzu_walk_ms": s_l.get("engines", {}).get("kuzu", {}).get("workloads", {}).get("walk_1_3", {}).get("median_ms"),
+            "l_neo4j2026_walk_ms": s_l.get("engines", {}).get("neo4j-2026", {}).get("workloads", {}).get("walk_1_3", {}).get("median_ms"),
+            "l_neo4j2026_trail_ms": s_l.get("engines", {}).get("neo4j-2026", {}).get("workloads", {}).get("trail_1_3", {}).get("median_ms"),
+            "l_neo4j2026_acyclic_ms": s_l.get("engines", {}).get("neo4j-2026", {}).get("workloads", {}).get("acyclic_1_3", {}).get("median_ms"),
+            "l_duckpgq_walk_ms": s_l.get("engines", {}).get("duckpgq", {}).get("workloads", {}).get("walk_1_3", {}).get("median_ms"),
+            "l_samyama_walk_ms": s_l.get("engines", {}).get("samyama-graph", {}).get("workloads", {}).get("walk_1_3", {}).get("median_ms"),
+        }
     sdest = os.path.join(HERE, "results", "summary.json")
     json.dump(summary, open(sdest, "w"), indent=2)
     _write_readme_scorecard(summary, engines, ver, acc, s4, s6)
